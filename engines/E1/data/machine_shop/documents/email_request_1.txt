@@ -1,0 +1,3 @@
+From: purchasing@example-robotics.com
+Subject: RFQ bracket
+Please quote 15 pcs of bracket BR-220, 6061 aluminum, drawing attached. Need in 3 weeks.

@@ -1,0 +1,16 @@
+{
+ "intercept": 7.16703787691222,
+ "estimate_elasticity": 1.05,
+ "distance_elasticity": 0.04,
+ "noise_sd": 0.11,
+ "pay_shape": 1.5,
+ "pay_scale": 24.0,
+ "accept_rate": {
+  "email": 0.35,
+  "website": 0.25,
+  "phone": 0.5,
+  "referral": 0.7,
+  "university_portal": 0.45,
+  "walk_in": 0.3
+ }
+}

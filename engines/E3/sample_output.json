@@ -1,0 +1,5600 @@
+{
+  "business": "Ridgeline Equipment Rental (fictional)",
+  "settings": {
+    "n_sims": 4000,
+    "seed": 0,
+    "method": "cpsat",
+    "top_k": 8,
+    "variants": 38,
+    "combinations": 87480000,
+    "runtime_s": 4.74
+  },
+  "requirements": {
+    "min_expected_value": 0,
+    "min_prob_profit": 0.65,
+    "min_p05": -2500,
+    "min_margin_pct": 0.05,
+    "risk_weight": 0.2,
+    "require_marginal_profit": true
+  },
+  "recommended": {
+    "arrangement": {
+      "label": "Plan A",
+      "selections": [
+        {
+          "request_id": "R01",
+          "shift": 0
+        },
+        {
+          "request_id": "R02",
+          "shift": 2
+        },
+        {
+          "request_id": "R03",
+          "shift": 0
+        },
+        {
+          "request_id": "R05",
+          "shift": -2
+        },
+        {
+          "request_id": "R07",
+          "shift": 0
+        },
+        {
+          "request_id": "R08",
+          "shift": 0
+        },
+        {
+          "request_id": "R09",
+          "shift": -2
+        },
+        {
+          "request_id": "R12",
+          "shift": -2
+        },
+        {
+          "request_id": "R14",
+          "shift": -2
+        },
+        {
+          "request_id": "R15",
+          "shift": 0
+        }
+      ]
+    },
+    "feasible": true,
+    "accepted": true,
+    "reasons": [],
+    "violations": [],
+    "expected_value": 6032.7,
+    "planning_value": 5900.02,
+    "components": {
+      "revenue": 13732.25,
+      "variable_costs": 3007.78,
+      "risk_costs": 517.81,
+      "shared_costs": 2515.78,
+      "displaced_profit": 1658.19
+    },
+    "distribution": {
+      "mean": 6032.7,
+      "std": 1494.27,
+      "p05": 3244.22,
+      "p50": 6349.96,
+      "p95": 7823.71,
+      "prob_profit": 0.99,
+      "cvar05": 1834.54,
+      "worst": -4290.52,
+      "mc_std_error": 23.63,
+      "robust_score": 5193.07
+    },
+    "requirement_checks": [
+      {
+        "requirement": "min_expected_value",
+        "passed": true,
+        "value": 6032.6998,
+        "threshold": 0
+      },
+      {
+        "requirement": "min_prob_profit",
+        "passed": true,
+        "value": 0.9942,
+        "threshold": 0.65
+      },
+      {
+        "requirement": "min_p05",
+        "passed": true,
+        "value": 3244.2246,
+        "threshold": -2500
+      },
+      {
+        "requirement": "min_margin_pct",
+        "passed": true,
+        "value": 0.4393,
+        "threshold": 0.05
+      },
+      {
+        "requirement": "require_marginal_profit",
+        "passed": true,
+        "value": 33.34,
+        "threshold": 0
+      }
+    ],
+    "per_request": [
+      {
+        "request_id": "R01",
+        "dates": "Mon d14-d16",
+        "start_day": 14.0,
+        "end_day": 17.0,
+        "price": 3581.0,
+        "expected_contribution": 2642.33,
+        "marginal_value": 1951.9,
+        "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+      },
+      {
+        "request_id": "R02",
+        "dates": "Thu d10-d14",
+        "start_day": 10.0,
+        "end_day": 15.0,
+        "price": 2062.54,
+        "expected_contribution": 1493.41,
+        "marginal_value": 734.71,
+        "shared": "delivery east Thu d10, pickup east Tue d15"
+      },
+      {
+        "request_id": "R03",
+        "dates": "Sat d5-d8",
+        "start_day": 5.0,
+        "end_day": 9.0,
+        "price": 5333.95,
+        "expected_contribution": 3966.72,
+        "marginal_value": 2478.37,
+        "shared": "delivery south Sat d5, pickup south Wed d9"
+      },
+      {
+        "request_id": "R05",
+        "dates": "Tue d1-d2",
+        "start_day": 1.0,
+        "end_day": 3.0,
+        "price": 384.95,
+        "expected_contribution": 220.35,
+        "marginal_value": 33.34,
+        "shared": "delivery north Tue d1, pickup north Thu d3"
+      },
+      {
+        "request_id": "R07",
+        "dates": "Mon d14-d15",
+        "start_day": 14.0,
+        "end_day": 16.0,
+        "price": 419.78,
+        "expected_contribution": 247.01,
+        "marginal_value": 182.32,
+        "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+      },
+      {
+        "request_id": "R08",
+        "dates": "Mon d14-d15",
+        "start_day": 14.0,
+        "end_day": 16.0,
+        "price": 518.58,
+        "expected_contribution": 300.89,
+        "marginal_value": 269.62,
+        "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+      },
+      {
+        "request_id": "R09",
+        "dates": "Mon d7-d8",
+        "start_day": 7.0,
+        "end_day": 9.0,
+        "price": 543.25,
+        "expected_contribution": 333.51,
+        "marginal_value": 73.59,
+        "shared": "delivery south Mon d7, pickup south Wed d9"
+      },
+      {
+        "request_id": "R12",
+        "dates": "Mon d14-d15",
+        "start_day": 14.0,
+        "end_day": 16.0,
+        "price": 583.5,
+        "expected_contribution": 378.16,
+        "marginal_value": 335.64,
+        "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+      },
+      {
+        "request_id": "R14",
+        "dates": "Mon d0-d1",
+        "start_day": 0.0,
+        "end_day": 2.0,
+        "price": 528.58,
+        "expected_contribution": 341.54,
+        "marginal_value": 303.88,
+        "shared": "-"
+      },
+      {
+        "request_id": "R15",
+        "dates": "Wed d16-d17",
+        "start_day": 16.0,
+        "end_day": 18.0,
+        "price": 455.88,
+        "expected_contribution": 282.74,
+        "marginal_value": 171.18,
+        "shared": "-"
+      }
+    ],
+    "shared_costs": [
+      {
+        "cost_item": "delivery downtown Mon d14",
+        "members": [
+          "R01",
+          "R07",
+          "R08",
+          "R12"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 506.48,
+        "max_instances": 2.0
+      },
+      {
+        "cost_item": "pickup downtown Thu d17",
+        "members": [
+          "R01"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 170.73,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "delivery east Thu d10",
+        "members": [
+          "R02"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 247.84,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "pickup east Tue d15",
+        "members": [
+          "R02"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 171.59,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "delivery south Sat d5",
+        "members": [
+          "R03"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 492.57,
+        "max_instances": 2.0
+      },
+      {
+        "cost_item": "pickup south Wed d9",
+        "members": [
+          "R03",
+          "R09"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 349.2,
+        "max_instances": 2.0
+      },
+      {
+        "cost_item": "delivery north Tue d1",
+        "members": [
+          "R05"
+        ],
+        "already_paid_by_existing": 1.0,
+        "expected_cost": 0.0,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "pickup north Thu d3",
+        "members": [
+          "R05"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 162.09,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "pickup downtown Wed d16",
+        "members": [
+          "R07",
+          "R08",
+          "R12"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 179.91,
+        "max_instances": 1.0
+      },
+      {
+        "cost_item": "delivery south Mon d7",
+        "members": [
+          "R09"
+        ],
+        "already_paid_by_existing": 0.0,
+        "expected_cost": 235.37,
+        "max_instances": 1.0
+      }
+    ],
+    "n_sims": 4000
+  },
+  "arrangements": [
+    {
+      "arrangement": {
+        "label": "Plan A",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": true,
+      "reasons": [],
+      "violations": [],
+      "expected_value": 6032.7,
+      "planning_value": 5900.02,
+      "components": {
+        "revenue": 13732.25,
+        "variable_costs": 3007.78,
+        "risk_costs": 517.81,
+        "shared_costs": 2515.78,
+        "displaced_profit": 1658.19
+      },
+      "distribution": {
+        "mean": 6032.7,
+        "std": 1494.27,
+        "p05": 3244.22,
+        "p50": 6349.96,
+        "p95": 7823.71,
+        "prob_profit": 0.99,
+        "cvar05": 1834.54,
+        "worst": -4290.52,
+        "mc_std_error": 23.63,
+        "robust_score": 5193.07
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 6032.6998,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9942,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3244.2246,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4393,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": true,
+          "value": 33.34,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2478.37,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R05",
+          "dates": "Tue d1-d2",
+          "start_day": 1.0,
+          "end_day": 3.0,
+          "price": 384.95,
+          "expected_contribution": 220.35,
+          "marginal_value": 33.34,
+          "shared": "delivery north Tue d1, pickup north Thu d3"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R09",
+          "dates": "Mon d7-d8",
+          "start_day": 7.0,
+          "end_day": 9.0,
+          "price": 543.25,
+          "expected_contribution": 333.51,
+          "marginal_value": 73.59,
+          "shared": "delivery south Mon d7, pickup south Wed d9"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Mon d0-d1",
+          "start_day": 0.0,
+          "end_day": 2.0,
+          "price": 528.58,
+          "expected_contribution": 341.54,
+          "marginal_value": 303.88,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03",
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 349.2,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Thu d3",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.09,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Mon d7",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 235.37,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "Plan B",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": true,
+      "reasons": [],
+      "violations": [],
+      "expected_value": 5999.36,
+      "planning_value": 5881.99,
+      "components": {
+        "revenue": 13379.86,
+        "variable_costs": 2907.6,
+        "risk_costs": 485.95,
+        "shared_costs": 2353.68,
+        "displaced_profit": 1633.27
+      },
+      "distribution": {
+        "mean": 5999.36,
+        "std": 1473.37,
+        "p05": 3242.84,
+        "p50": 6317.39,
+        "p95": 7752.06,
+        "prob_profit": 0.99,
+        "cvar05": 1851.11,
+        "worst": -3938.82,
+        "mc_std_error": 23.3,
+        "robust_score": 5169.71
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5999.3608,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9945,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3242.844,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4484,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": true,
+          "value": 73.59,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2478.37,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R09",
+          "dates": "Mon d7-d8",
+          "start_day": 7.0,
+          "end_day": 9.0,
+          "price": 543.25,
+          "expected_contribution": 333.51,
+          "marginal_value": 73.59,
+          "shared": "delivery south Mon d7, pickup south Wed d9"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Mon d0-d1",
+          "start_day": 0.0,
+          "end_day": 2.0,
+          "price": 528.58,
+          "expected_contribution": 341.54,
+          "marginal_value": 303.88,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03",
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 349.2,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Mon d7",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 235.37,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "Plan C",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": true,
+      "reasons": [],
+      "violations": [],
+      "expected_value": 5959.11,
+      "planning_value": 5844.18,
+      "components": {
+        "revenue": 13232.76,
+        "variable_costs": 2878.86,
+        "risk_costs": 480.74,
+        "shared_costs": 2272.22,
+        "displaced_profit": 1641.82
+      },
+      "distribution": {
+        "mean": 5959.11,
+        "std": 1457.95,
+        "p05": 3288.49,
+        "p50": 6257.05,
+        "p95": 7706.28,
+        "prob_profit": 0.99,
+        "cvar05": 1858.17,
+        "worst": -4291.31,
+        "mc_std_error": 23.05,
+        "robust_score": 5138.93
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5959.1145,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9942,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3288.49,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4503,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": true,
+          "value": 33.34,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2323.61,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R05",
+          "dates": "Tue d1-d2",
+          "start_day": 1.0,
+          "end_day": 3.0,
+          "price": 384.95,
+          "expected_contribution": 220.35,
+          "marginal_value": 33.34,
+          "shared": "delivery north Tue d1, pickup north Thu d3"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Mon d0-d1",
+          "start_day": 0.0,
+          "end_day": 2.0,
+          "price": 528.58,
+          "expected_contribution": 341.54,
+          "marginal_value": 303.88,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 341.01,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Thu d3",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.09,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "Plan D",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": true,
+      "reasons": [],
+      "violations": [],
+      "expected_value": 5925.78,
+      "planning_value": 5826.15,
+      "components": {
+        "revenue": 12880.37,
+        "variable_costs": 2778.68,
+        "risk_costs": 448.88,
+        "shared_costs": 2110.13,
+        "displaced_profit": 1616.9
+      },
+      "distribution": {
+        "mean": 5925.78,
+        "std": 1437.03,
+        "p05": 3259.53,
+        "p50": 6225.36,
+        "p95": 7636.9,
+        "prob_profit": 0.99,
+        "cvar05": 1866.54,
+        "worst": -4084.95,
+        "mc_std_error": 22.72,
+        "robust_score": 5113.93
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5925.7755,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9945,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3259.5333,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4601,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": true,
+          "value": 171.18,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2323.61,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Mon d0-d1",
+          "start_day": 0.0,
+          "end_day": 2.0,
+          "price": 528.58,
+          "expected_contribution": 341.54,
+          "marginal_value": 303.88,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 341.01,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "candidate 3",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R11",
+            "shift": -1
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": false,
+      "reasons": [
+        "R11 loses $32 at the margin: the plan is worth more without it"
+      ],
+      "violations": [],
+      "expected_value": 5997.94,
+      "planning_value": 5846.71,
+      "components": {
+        "revenue": 14046.68,
+        "variable_costs": 3092.1,
+        "risk_costs": 549.63,
+        "shared_costs": 2678.09,
+        "displaced_profit": 1728.92
+      },
+      "distribution": {
+        "mean": 5997.94,
+        "std": 1515.33,
+        "p05": 3179.4,
+        "p50": 6313.01,
+        "p95": 7843.44,
+        "prob_profit": 0.99,
+        "cvar05": 1769.26,
+        "worst": -4230.85,
+        "mc_std_error": 23.96,
+        "robust_score": 5152.2
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5997.9362,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9942,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3179.4038,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.427,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": false,
+          "value": -32.38,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2478.37,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R05",
+          "dates": "Tue d1-d2",
+          "start_day": 1.0,
+          "end_day": 3.0,
+          "price": 384.95,
+          "expected_contribution": 220.35,
+          "marginal_value": 33.34,
+          "shared": "delivery north Tue d1, pickup north Thu d3"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R09",
+          "dates": "Mon d7-d8",
+          "start_day": 7.0,
+          "end_day": 9.0,
+          "price": 543.25,
+          "expected_contribution": 333.51,
+          "marginal_value": 73.59,
+          "shared": "delivery south Mon d7, pickup south Wed d9"
+        },
+        {
+          "request_id": "R11",
+          "dates": "Tue d1",
+          "start_day": 1.0,
+          "end_day": 2.0,
+          "price": 302.49,
+          "expected_contribution": 161.09,
+          "marginal_value": -32.38,
+          "shared": "delivery north Tue d1, pickup north Wed d2"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 301.5,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03",
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 349.2,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R05",
+            "R11"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Thu d3",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.09,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Mon d7",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 235.37,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Wed d2",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.31,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "candidate 5",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R11",
+            "shift": -1
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": false,
+      "reasons": [
+        "R11 loses $32 at the margin: the plan is worth more without it"
+      ],
+      "violations": [],
+      "expected_value": 5964.6,
+      "planning_value": 5828.68,
+      "components": {
+        "revenue": 13694.28,
+        "variable_costs": 2991.92,
+        "risk_costs": 517.77,
+        "shared_costs": 2516.0,
+        "displaced_profit": 1704.0
+      },
+      "distribution": {
+        "mean": 5964.6,
+        "std": 1495.07,
+        "p05": 3150.0,
+        "p50": 6286.05,
+        "p95": 7780.81,
+        "prob_profit": 0.99,
+        "cvar05": 1784.63,
+        "worst": -4197.01,
+        "mc_std_error": 23.64,
+        "robust_score": 5128.6
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5964.5971,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9945,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3149.9972,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4356,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": false,
+          "value": -32.38,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2478.37,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R09",
+          "dates": "Mon d7-d8",
+          "start_day": 7.0,
+          "end_day": 9.0,
+          "price": 543.25,
+          "expected_contribution": 333.51,
+          "marginal_value": 73.59,
+          "shared": "delivery south Mon d7, pickup south Wed d9"
+        },
+        {
+          "request_id": "R11",
+          "dates": "Tue d1",
+          "start_day": 1.0,
+          "end_day": 2.0,
+          "price": 302.49,
+          "expected_contribution": 161.09,
+          "marginal_value": -32.38,
+          "shared": "delivery north Tue d1, pickup north Wed d2"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 301.5,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03",
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 349.2,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Mon d7",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 235.37,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Wed d2",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.31,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "candidate 7",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R11",
+            "shift": -1
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": false,
+      "reasons": [
+        "R11 loses $32 at the margin: the plan is worth more without it"
+      ],
+      "violations": [],
+      "expected_value": 5924.35,
+      "planning_value": 5790.88,
+      "components": {
+        "revenue": 13547.18,
+        "variable_costs": 2963.18,
+        "risk_costs": 512.57,
+        "shared_costs": 2434.53,
+        "displaced_profit": 1712.55
+      },
+      "distribution": {
+        "mean": 5924.35,
+        "std": 1478.57,
+        "p05": 3224.25,
+        "p50": 6224.59,
+        "p95": 7737.21,
+        "prob_profit": 0.99,
+        "cvar05": 1792.43,
+        "worst": -4284.26,
+        "mc_std_error": 23.38,
+        "robust_score": 5097.97
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5924.3509,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9942,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3224.2461,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4373,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": false,
+          "value": -32.38,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2323.61,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R05",
+          "dates": "Tue d1-d2",
+          "start_day": 1.0,
+          "end_day": 3.0,
+          "price": 384.95,
+          "expected_contribution": 220.35,
+          "marginal_value": 33.34,
+          "shared": "delivery north Tue d1, pickup north Thu d3"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R11",
+          "dates": "Tue d1",
+          "start_day": 1.0,
+          "end_day": 2.0,
+          "price": 302.49,
+          "expected_contribution": 161.09,
+          "marginal_value": -32.38,
+          "shared": "delivery north Tue d1, pickup north Wed d2"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 301.5,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 341.01,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R05",
+            "R11"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Thu d3",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.09,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Wed d2",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.31,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "candidate 8",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R11",
+            "shift": -1
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": false,
+      "reasons": [
+        "R11 loses $32 at the margin: the plan is worth more without it"
+      ],
+      "violations": [],
+      "expected_value": 5891.01,
+      "planning_value": 5772.85,
+      "components": {
+        "revenue": 13194.79,
+        "variable_costs": 2863.0,
+        "risk_costs": 480.7,
+        "shared_costs": 2272.45,
+        "displaced_profit": 1687.63
+      },
+      "distribution": {
+        "mean": 5891.01,
+        "std": 1458.32,
+        "p05": 3203.79,
+        "p50": 6192.89,
+        "p95": 7659.8,
+        "prob_profit": 0.99,
+        "cvar05": 1799.53,
+        "worst": -4363.43,
+        "mc_std_error": 23.06,
+        "robust_score": 5072.71
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 5891.0119,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9942,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 3203.7864,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.4465,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": false,
+          "value": -32.38,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1951.9,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Thu d10-d14",
+          "start_day": 10.0,
+          "end_day": 15.0,
+          "price": 2062.54,
+          "expected_contribution": 1493.41,
+          "marginal_value": 734.71,
+          "shared": "delivery east Thu d10, pickup east Tue d15"
+        },
+        {
+          "request_id": "R03",
+          "dates": "Sat d5-d8",
+          "start_day": 5.0,
+          "end_day": 9.0,
+          "price": 5333.95,
+          "expected_contribution": 3966.72,
+          "marginal_value": 2323.61,
+          "shared": "delivery south Sat d5, pickup south Wed d9"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 182.32,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 269.62,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R11",
+          "dates": "Tue d1",
+          "start_day": 1.0,
+          "end_day": 2.0,
+          "price": 302.49,
+          "expected_contribution": 161.09,
+          "marginal_value": -32.38,
+          "shared": "delivery north Tue d1, pickup north Wed d2"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 583.5,
+          "expected_contribution": 378.16,
+          "marginal_value": 335.64,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 301.5,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 506.48,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Thu d10",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Tue d15",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Sat d5",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 492.57,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup south Wed d9",
+          "members": [
+            "R03"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 341.01,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.91,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Tue d1",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 1.0,
+          "expected_cost": 0.0,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Wed d2",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.31,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    }
+  ],
+  "rejected_count": 4,
+  "baselines": [
+    {
+      "arrangement": {
+        "label": "Baseline: accept every request",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 0
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R04",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": 0
+          },
+          {
+            "request_id": "R06",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": 0
+          },
+          {
+            "request_id": "R10",
+            "shift": 0
+          },
+          {
+            "request_id": "R11",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": 0
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": false,
+      "accepted": false,
+      "reasons": [
+        "trencher over capacity on Sat d5, Tue d8 (short by up to 1 unit)"
+      ],
+      "violations": [
+        "trencher over capacity on Sat d5, Tue d8 (short by up to 1 unit)"
+      ],
+      "expected_value": NaN,
+      "planning_value": NaN,
+      "components": {},
+      "distribution": {},
+      "requirement_checks": [],
+      "per_request": [],
+      "shared_costs": [],
+      "n_sims": 0
+    },
+    {
+      "arrangement": {
+        "label": "Baseline: first come, first served",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 0
+          },
+          {
+            "request_id": "R04",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": 0
+          },
+          {
+            "request_id": "R06",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": 0
+          },
+          {
+            "request_id": "R10",
+            "shift": 0
+          },
+          {
+            "request_id": "R11",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": 0
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": false,
+      "reasons": [
+        "R04 loses $220 at the margin: the plan is worth more without it",
+        "R05 loses $183 at the margin: the plan is worth more without it",
+        "R06 loses $252 at the margin: the plan is worth more without it",
+        "R09 loses $155 at the margin: the plan is worth more without it",
+        "R10 loses $321 at the margin: the plan is worth more without it",
+        "R11 loses $315 at the margin: the plan is worth more without it",
+        "R13 loses $159 at the margin: the plan is worth more without it"
+      ],
+      "violations": [],
+      "expected_value": 1857.62,
+      "planning_value": 1489.76,
+      "components": {
+        "revenue": 10472.43,
+        "variable_costs": 2405.33,
+        "risk_costs": 573.23,
+        "shared_costs": 4305.8,
+        "displaced_profit": 1330.46
+      },
+      "distribution": {
+        "mean": 1857.62,
+        "std": 1279.3,
+        "p05": -588.82,
+        "p50": 2106.06,
+        "p95": 3384.51,
+        "prob_profit": 0.92,
+        "cvar05": -1713.03,
+        "worst": -9337.95,
+        "mc_std_error": 20.23,
+        "robust_score": 1143.49
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 1857.6192,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.919,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": -588.8152,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.1774,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": false,
+          "value": -321.49,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1922.03,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Tue d8-d12",
+          "start_day": 8.0,
+          "end_day": 13.0,
+          "price": 2217.78,
+          "expected_contribution": 1643.21,
+          "marginal_value": 721.4,
+          "shared": "delivery east Tue d8, pickup east Sun d13"
+        },
+        {
+          "request_id": "R04",
+          "dates": "Wed d9-d11",
+          "start_day": 9.0,
+          "end_day": 12.0,
+          "price": 562.23,
+          "expected_contribution": 379.28,
+          "marginal_value": -220.47,
+          "shared": "delivery north Wed d9, pickup north Sat d12"
+        },
+        {
+          "request_id": "R05",
+          "dates": "Thu d3-d4",
+          "start_day": 3.0,
+          "end_day": 5.0,
+          "price": 420.25,
+          "expected_contribution": 252.67,
+          "marginal_value": -182.65,
+          "shared": "delivery north Thu d3, pickup north Sat d5"
+        },
+        {
+          "request_id": "R06",
+          "dates": "Mon d7",
+          "start_day": 7.0,
+          "end_day": 8.0,
+          "price": 279.73,
+          "expected_contribution": 145.26,
+          "marginal_value": -251.89,
+          "shared": "delivery north Mon d7, pickup north Tue d8"
+        },
+        {
+          "request_id": "R07",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 419.78,
+          "expected_contribution": 247.01,
+          "marginal_value": 200.15,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R08",
+          "dates": "Mon d14-d15",
+          "start_day": 14.0,
+          "end_day": 16.0,
+          "price": 518.58,
+          "expected_contribution": 300.89,
+          "marginal_value": 220.53,
+          "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R09",
+          "dates": "Wed d9-d10",
+          "start_day": 9.0,
+          "end_day": 11.0,
+          "price": 598.29,
+          "expected_contribution": 384.12,
+          "marginal_value": -154.9,
+          "shared": "delivery south Wed d9, pickup south Fri d11"
+        },
+        {
+          "request_id": "R10",
+          "dates": "Sat d5",
+          "start_day": 5.0,
+          "end_day": 6.0,
+          "price": 230.83,
+          "expected_contribution": 97.42,
+          "marginal_value": -321.49,
+          "shared": "delivery north Sat d5, pickup north Sun d6"
+        },
+        {
+          "request_id": "R11",
+          "dates": "Wed d2",
+          "start_day": 2.0,
+          "end_day": 3.0,
+          "price": 325.26,
+          "expected_contribution": 181.95,
+          "marginal_value": -315.49,
+          "shared": "delivery north Wed d2, pickup north Thu d3"
+        },
+        {
+          "request_id": "R12",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 648.33,
+          "expected_contribution": 438.11,
+          "marginal_value": 15.24,
+          "shared": "delivery downtown Wed d16, pickup downtown Fri d18"
+        },
+        {
+          "request_id": "R13",
+          "dates": "Tue d15",
+          "start_day": 15.0,
+          "end_day": 16.0,
+          "price": 251.49,
+          "expected_contribution": 120.12,
+          "marginal_value": -159.04,
+          "shared": "delivery downtown Tue d15, pickup downtown Wed d16"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 236.07,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01",
+            "R07",
+            "R08"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 504.66,
+          "max_instances": 2.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Tue d8",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Sun d13",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Wed d9",
+          "members": [
+            "R04"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 246.35,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Sat d12",
+          "members": [
+            "R04"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.55,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Thu d3",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 234.13,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Sat d5",
+          "members": [
+            "R05"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.09,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Mon d7",
+          "members": [
+            "R06"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 232.9,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Tue d8",
+          "members": [
+            "R06"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 161.24,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Wed d16",
+          "members": [
+            "R07",
+            "R08",
+            "R13"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 179.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery south Wed d9",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 235.37,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup south Fri d11",
+          "members": [
+            "R09"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.94,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Sat d5",
+          "members": [
+            "R10"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 233.16,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Sun d6",
+          "members": [
+            "R10"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 161.41,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery north Wed d2",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 234.46,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup north Thu d3",
+          "members": [
+            "R11"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 162.31,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery downtown Wed d16",
+          "members": [
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 236.99,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Fri d18",
+          "members": [
+            "R12"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 164.07,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery downtown Tue d15",
+          "members": [
+            "R13"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 233.28,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    },
+    {
+      "arrangement": {
+        "label": "Baseline: only requests profitable on their own",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 0
+          },
+          {
+            "request_id": "R14",
+            "shift": 0
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          }
+        ]
+      },
+      "feasible": true,
+      "accepted": true,
+      "reasons": [],
+      "violations": [],
+      "expected_value": 3387.12,
+      "planning_value": 3341.51,
+      "components": {
+        "revenue": 6540.63,
+        "variable_costs": 1391.29,
+        "risk_costs": 202.32,
+        "shared_costs": 836.77,
+        "displaced_profit": 723.13
+      },
+      "distribution": {
+        "mean": 3387.12,
+        "std": 947.19,
+        "p05": 1716.33,
+        "p50": 3599.2,
+        "p95": 4408.23,
+        "prob_profit": 0.99,
+        "cvar05": 550.55,
+        "worst": -7266.35,
+        "mc_std_error": 14.98,
+        "robust_score": 2819.81
+      },
+      "requirement_checks": [
+        {
+          "requirement": "min_expected_value",
+          "passed": true,
+          "value": 3387.1187,
+          "threshold": 0
+        },
+        {
+          "requirement": "min_prob_profit",
+          "passed": true,
+          "value": 0.9892,
+          "threshold": 0.65
+        },
+        {
+          "requirement": "min_p05",
+          "passed": true,
+          "value": 1716.331,
+          "threshold": -2500
+        },
+        {
+          "requirement": "min_margin_pct",
+          "passed": true,
+          "value": 0.5179,
+          "threshold": 0.05
+        },
+        {
+          "requirement": "require_marginal_profit",
+          "passed": true,
+          "value": 171.18,
+          "threshold": 0
+        }
+      ],
+      "per_request": [
+        {
+          "request_id": "R01",
+          "dates": "Mon d14-d16",
+          "start_day": 14.0,
+          "end_day": 17.0,
+          "price": 3581.0,
+          "expected_contribution": 2642.33,
+          "marginal_value": 1972.26,
+          "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+        },
+        {
+          "request_id": "R02",
+          "dates": "Tue d8-d12",
+          "start_day": 8.0,
+          "end_day": 13.0,
+          "price": 2217.78,
+          "expected_contribution": 1643.21,
+          "marginal_value": 942.17,
+          "shared": "delivery east Tue d8, pickup east Sun d13"
+        },
+        {
+          "request_id": "R14",
+          "dates": "Wed d2-d3",
+          "start_day": 2.0,
+          "end_day": 4.0,
+          "price": 568.37,
+          "expected_contribution": 378.74,
+          "marginal_value": 301.5,
+          "shared": "-"
+        },
+        {
+          "request_id": "R15",
+          "dates": "Wed d16-d17",
+          "start_day": 16.0,
+          "end_day": 18.0,
+          "price": 455.88,
+          "expected_contribution": 282.74,
+          "marginal_value": 171.18,
+          "shared": "-"
+        }
+      ],
+      "shared_costs": [
+        {
+          "cost_item": "delivery downtown Mon d14",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 246.61,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup downtown Thu d17",
+          "members": [
+            "R01"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 170.73,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "delivery east Tue d8",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 247.84,
+          "max_instances": 1.0
+        },
+        {
+          "cost_item": "pickup east Sun d13",
+          "members": [
+            "R02"
+          ],
+          "already_paid_by_existing": 0.0,
+          "expected_cost": 171.59,
+          "max_instances": 1.0
+        }
+      ],
+      "n_sims": 4000
+    }
+  ],
+  "singles": [
+    {
+      "request_id": "R01",
+      "customer": "Contractor A",
+      "best_option": "R01",
+      "planning_value_alone": 1952.96,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R02",
+      "customer": "Contractor B",
+      "best_option": "R02 shift-2",
+      "planning_value_alone": 928.63,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R03",
+      "customer": "Contractor C",
+      "best_option": "R03",
+      "planning_value_alone": 2283.21,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R04",
+      "customer": "Contractor D",
+      "best_option": "R04",
+      "planning_value_alone": -112.4,
+      "profitable_alone": false,
+      "in_recommended_plan": false
+    },
+    {
+      "request_id": "R05",
+      "customer": "Small job 1",
+      "best_option": "R05 shift-2",
+      "planning_value_alone": 18.03,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R06",
+      "customer": "Small job 2",
+      "best_option": "R06",
+      "planning_value_alone": -294.3,
+      "profitable_alone": false,
+      "in_recommended_plan": false
+    },
+    {
+      "request_id": "R07",
+      "customer": "Small job 3",
+      "best_option": "R07",
+      "planning_value_alone": -220.24,
+      "profitable_alone": false,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R08",
+      "customer": "Small job 4",
+      "best_option": "R08",
+      "planning_value_alone": -144.74,
+      "profitable_alone": false,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R09",
+      "customer": "Small job 5",
+      "best_option": "R09",
+      "planning_value_alone": -107.42,
+      "profitable_alone": false,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R10",
+      "customer": "Small job 6",
+      "best_option": "R10 shift+1",
+      "planning_value_alone": -348.25,
+      "profitable_alone": false,
+      "in_recommended_plan": false
+    },
+    {
+      "request_id": "R11",
+      "customer": "Small job 7",
+      "best_option": "R11 shift-1",
+      "planning_value_alone": -50.97,
+      "profitable_alone": false,
+      "in_recommended_plan": false
+    },
+    {
+      "request_id": "R12",
+      "customer": "Small job 8",
+      "best_option": "R12",
+      "planning_value_alone": -34.82,
+      "profitable_alone": false,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R13",
+      "customer": "Small job 9",
+      "best_option": "R13",
+      "planning_value_alone": -331.34,
+      "profitable_alone": false,
+      "in_recommended_plan": false
+    },
+    {
+      "request_id": "R14",
+      "customer": "Walk-up account 1",
+      "best_option": "R14 shift-2",
+      "planning_value_alone": 299.02,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    },
+    {
+      "request_id": "R15",
+      "customer": "Walk-up account 2",
+      "best_option": "R15 shift-2",
+      "planning_value_alone": 230.62,
+      "profitable_alone": true,
+      "in_recommended_plan": true
+    }
+  ],
+  "bundles": [
+    {
+      "requests": [
+        "R12 shift-2",
+        "R08",
+        "R07"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14",
+        "pickup downtown Wed d16"
+      ],
+      "planning_value": 426.5489050000003,
+      "values_alone": {
+        "R12 shift-2": -88.4657449999998,
+        "R08": -144.74404999999987,
+        "R07": -220.24130000000002
+      },
+      "synergy": 880.0,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R08",
+        "R07"
+      ],
+      "all_unprofitable_alone": true,
+      "expected_value_mc": 440.49292051540925,
+      "prob_profit": 0.9115,
+      "accepted_standalone": true,
+      "rejection_reasons": []
+    },
+    {
+      "requests": [
+        "R01",
+        "R12 shift-2",
+        "R08",
+        "R07"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14"
+      ],
+      "planning_value": 2359.144155,
+      "values_alone": {
+        "R01": 1952.9617499999995,
+        "R12 shift-2": -88.4657449999998,
+        "R08": -144.74404999999987,
+        "R07": -220.24130000000002
+      },
+      "synergy": 859.6335000000001,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R08",
+        "R07"
+      ],
+      "all_unprofitable_alone": false,
+      "expected_value_mc": 2392.3904037246866,
+      "prob_profit": 0.976,
+      "accepted_standalone": true,
+      "rejection_reasons": []
+    },
+    {
+      "requests": [
+        "R03",
+        "R09 shift-2"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          }
+        ]
+      },
+      "shares": [
+        "pickup south Wed d9"
+      ],
+      "planning_value": 2339.0376727999987,
+      "values_alone": {
+        "R03": 2283.205374999999,
+        "R09 shift-2": -124.16770220000001
+      },
+      "synergy": 179.99999999999955,
+      "unprofitable_alone": [
+        "R09 shift-2"
+      ],
+      "all_unprofitable_alone": false,
+      "expected_value_mc": 2397.1952941935883,
+      "prob_profit": 0.969,
+      "accepted_standalone": true,
+      "rejection_reasons": []
+    },
+    {
+      "requests": [
+        "R12 shift-2",
+        "R08",
+        "R07",
+        "R13"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": 0
+          }
+        ]
+      },
+      "shares": [
+        "pickup downtown Wed d16"
+      ],
+      "planning_value": 83.8565050000004,
+      "values_alone": {
+        "R12 shift-2": -88.4657449999998,
+        "R08": -144.74404999999987,
+        "R07": -220.24130000000002,
+        "R13": -331.3418999999999
+      },
+      "synergy": 868.6495,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R08",
+        "R07",
+        "R13"
+      ],
+      "all_unprofitable_alone": true,
+      "expected_value_mc": 190.71711257794914,
+      "prob_profit": 0.85025,
+      "accepted_standalone": false,
+      "rejection_reasons": [
+        "R13 loses $250 at the margin: the plan is worth more without it"
+      ]
+    },
+    {
+      "requests": [
+        "R12 shift-2",
+        "R07",
+        "R13 shift-1"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": -1
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14"
+      ],
+      "planning_value": 50.82093095000013,
+      "values_alone": {
+        "R12 shift-2": -88.4657449999998,
+        "R07": -220.24130000000002,
+        "R13 shift-1": -340.47202404999996
+      },
+      "synergy": 699.9999999999999,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R07",
+        "R13 shift-1"
+      ],
+      "all_unprofitable_alone": true,
+      "expected_value_mc": 93.83767884973786,
+      "prob_profit": 0.791,
+      "accepted_standalone": false,
+      "rejection_reasons": [
+        "R13 loses $57 at the margin: the plan is worth more without it"
+      ]
+    },
+    {
+      "requests": [
+        "R12 shift-2",
+        "R08",
+        "R13 shift-1"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": -1
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14"
+      ],
+      "planning_value": 117.30218095000035,
+      "values_alone": {
+        "R12 shift-2": -88.4657449999998,
+        "R08": -144.74404999999987,
+        "R13 shift-1": -340.47202404999996
+      },
+      "synergy": 690.9839999999999,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R08",
+        "R13 shift-1"
+      ],
+      "all_unprofitable_alone": true,
+      "expected_value_mc": 155.26423301777768,
+      "prob_profit": 0.8435,
+      "accepted_standalone": false,
+      "rejection_reasons": [
+        "R13 loses $65 at the margin: the plan is worth more without it"
+      ]
+    },
+    {
+      "requests": [
+        "R01",
+        "R12 shift-2",
+        "R07",
+        "R13 shift-1"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": -1
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14"
+      ],
+      "planning_value": 1994.7666809499997,
+      "values_alone": {
+        "R01": 1952.9617499999995,
+        "R12 shift-2": -88.4657449999998,
+        "R07": -220.24130000000002,
+        "R13 shift-1": -340.47202404999996
+      },
+      "synergy": 690.9839999999999,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R07",
+        "R13 shift-1"
+      ],
+      "all_unprofitable_alone": false,
+      "expected_value_mc": 2057.0856620590157,
+      "prob_profit": 0.9715,
+      "accepted_standalone": false,
+      "rejection_reasons": [
+        "R13 loses $66 at the margin: the plan is worth more without it"
+      ]
+    },
+    {
+      "requests": [
+        "R01",
+        "R12 shift-2",
+        "R08",
+        "R13 shift-1"
+      ],
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": -1
+          }
+        ]
+      },
+      "shares": [
+        "delivery downtown Mon d14"
+      ],
+      "planning_value": 2022.7286809499997,
+      "values_alone": {
+        "R01": 1952.9617499999995,
+        "R12 shift-2": -88.4657449999998,
+        "R08": -144.74404999999987,
+        "R13 shift-1": -340.47202404999996
+      },
+      "synergy": 643.4487499999998,
+      "unprofitable_alone": [
+        "R12 shift-2",
+        "R08",
+        "R13 shift-1"
+      ],
+      "all_unprofitable_alone": false,
+      "expected_value_mc": 2079.9929662270556,
+      "prob_profit": 0.9695,
+      "accepted_standalone": false,
+      "rejection_reasons": [
+        "R13 loses $92 at the margin: the plan is worth more without it"
+      ]
+    }
+  ],
+  "piggybacks": [
+    {
+      "request": "R05 shift-2",
+      "arrangement": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R05",
+            "shift": -2
+          }
+        ]
+      },
+      "planning_value": 18.030335000000008,
+      "value_if_paying_own_trips": -241.969665,
+      "rides_on": [
+        "delivery north Tue d1"
+      ]
+    }
+  ],
+  "counteroffers": [
+    {
+      "request_id": "R04",
+      "customer": "Contractor D",
+      "requested_price": 562.23,
+      "shift": 0,
+      "dates": "Wed d9 to Fri d11",
+      "break_even_price": 770.42,
+      "offer": 780,
+      "uplift_pct": 0.3873,
+      "verified_expected_gain": 30.79,
+      "plan_still_accepted": true,
+      "arrangement_with_offer": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          },
+          {
+            "request_id": "R04",
+            "shift": 0,
+            "price": 780.0
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "R11",
+      "customer": "Small job 7",
+      "requested_price": 325.26,
+      "shift": 0,
+      "dates": "Wed d2 to Wed d2",
+      "break_even_price": 450.1,
+      "offer": 460,
+      "uplift_pct": 0.4143,
+      "verified_expected_gain": 20.3,
+      "plan_still_accepted": true,
+      "arrangement_with_offer": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          },
+          {
+            "request_id": "R11",
+            "shift": 0,
+            "price": 460.0
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "R06",
+      "customer": "Small job 2",
+      "requested_price": 279.73,
+      "shift": 0,
+      "dates": "Mon d7 to Mon d7",
+      "break_even_price": 601.37,
+      "offer": 610,
+      "uplift_pct": 1.1807,
+      "verified_expected_gain": 49.12,
+      "plan_still_accepted": true,
+      "arrangement_with_offer": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          },
+          {
+            "request_id": "R06",
+            "shift": 0,
+            "price": 610.0
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "R13",
+      "customer": "Small job 9",
+      "requested_price": 251.49,
+      "shift": 0,
+      "dates": "Tue d15 to Tue d15",
+      "break_even_price": 658.66,
+      "offer": 660,
+      "uplift_pct": 1.6244,
+      "verified_expected_gain": 93.19,
+      "plan_still_accepted": true,
+      "arrangement_with_offer": {
+        "label": "",
+        "selections": [
+          {
+            "request_id": "R01",
+            "shift": 0
+          },
+          {
+            "request_id": "R02",
+            "shift": 2
+          },
+          {
+            "request_id": "R03",
+            "shift": 0
+          },
+          {
+            "request_id": "R05",
+            "shift": -2
+          },
+          {
+            "request_id": "R07",
+            "shift": 0
+          },
+          {
+            "request_id": "R08",
+            "shift": 0
+          },
+          {
+            "request_id": "R09",
+            "shift": -2
+          },
+          {
+            "request_id": "R12",
+            "shift": -2
+          },
+          {
+            "request_id": "R14",
+            "shift": -2
+          },
+          {
+            "request_id": "R15",
+            "shift": 0
+          },
+          {
+            "request_id": "R13",
+            "shift": 0,
+            "price": 660.0
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "R10",
+      "customer": "Small job 6",
+      "requested_price": 230.83,
+      "offer": null,
+      "reason": "cannot fit alongside the recommended plan",
+      "conflicts": [
+        "R10: trencher over capacity on Sat d5 (short by up to 1 unit)",
+        "R10 shift+1: trencher over capacity on Sun d6 (short by up to 1 unit)",
+        "R10 shift+2: trencher over capacity on Mon d7 (short by up to 1 unit)"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "type": "min_price",
+      "request_id": "R01",
+      "threshold": 1551.0,
+      "current": 3581.0,
+      "satisfied": true,
+      "text": "R01: accept only at $1,551 or more (quoted $3,581); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R02",
+      "threshold": 1302.0,
+      "current": 2062.54,
+      "satisfied": true,
+      "text": "R02: accept only at $1,302 or more (quoted $2,063); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R03",
+      "threshold": 2754.0,
+      "current": 5333.95,
+      "satisfied": true,
+      "text": "R03: accept only at $2,754 or more (quoted $5,334); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R05",
+      "threshold": 349.0,
+      "current": 384.95,
+      "satisfied": true,
+      "text": "R05: accept only at $349 or more (quoted $385); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R07",
+      "threshold": 222.0,
+      "current": 419.78,
+      "satisfied": true,
+      "text": "R07: accept only at $222 or more (quoted $420); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R08",
+      "threshold": 226.0,
+      "current": 518.58,
+      "satisfied": true,
+      "text": "R08: accept only at $226 or more (quoted $519); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R09",
+      "threshold": 464.0,
+      "current": 543.25,
+      "satisfied": true,
+      "text": "R09: accept only at $464 or more (quoted $543); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R12",
+      "threshold": 221.0,
+      "current": 583.5,
+      "satisfied": true,
+      "text": "R12: accept only at $221 or more (quoted $583); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R14",
+      "threshold": 204.0,
+      "current": 528.58,
+      "satisfied": true,
+      "text": "R14: accept only at $204 or more (quoted $529); below that the plan is better without it"
+    },
+    {
+      "type": "min_price",
+      "request_id": "R15",
+      "threshold": 273.0,
+      "current": 455.88,
+      "satisfied": true,
+      "text": "R15: accept only at $273 or more (quoted $456); below that the plan is better without it"
+    },
+    {
+      "type": "min_deposit",
+      "threshold": 0.0,
+      "current": 0.15,
+      "satisfied": true,
+      "text": "no deposit needed: acceptable even if cancelling customers pay nothing"
+    },
+    {
+      "type": "max_cost_multiplier",
+      "threshold": 1.333,
+      "current": 1.0,
+      "satisfied": true,
+      "text": "stays acceptable while variable costs are at most 133% of forecast"
+    },
+    {
+      "type": "max_shared_cost_multiplier",
+      "threshold": 1.206,
+      "current": 1.0,
+      "satisfied": true,
+      "text": "stays acceptable while trip/setup costs are at most 121% of forecast"
+    },
+    {
+      "type": "max_demand_multiplier",
+      "threshold": 1.744,
+      "current": 1.0,
+      "satisfied": true,
+      "text": "stays acceptable while walk-in demand is at most 174% of forecast"
+    }
+  ],
+  "manual_modifications": [
+    {
+      "modification": "Customer R12 negotiates the price down to $155 (computed minimum: $221)",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            },
+            {
+              "request_id": "R12",
+              "shift": -2,
+              "price": 155.0
+            }
+          ]
+        },
+        "feasible": true,
+        "accepted": false,
+        "reasons": [
+          "R12 loses $61 at the margin: the plan is worth more without it"
+        ],
+        "violations": [],
+        "expected_value": 5636.44,
+        "planning_value": 5507.94,
+        "components": {
+          "revenue": 13335.99,
+          "variable_costs": 3007.78,
+          "risk_costs": 517.81,
+          "shared_costs": 2515.78,
+          "displaced_profit": 1658.19
+        },
+        "distribution": {
+          "mean": 5636.44,
+          "std": 1491.78,
+          "p05": 2895.44,
+          "p50": 5950.74,
+          "p95": 7428.15,
+          "prob_profit": 0.99,
+          "cvar05": 1430.03,
+          "worst": -4354.8,
+          "mc_std_error": 23.59,
+          "robust_score": 4795.15
+        },
+        "requirement_checks": [
+          {
+            "requirement": "min_expected_value",
+            "passed": true,
+            "value": 5636.4365,
+            "threshold": 0
+          },
+          {
+            "requirement": "min_prob_profit",
+            "passed": true,
+            "value": 0.993,
+            "threshold": 0.65
+          },
+          {
+            "requirement": "min_p05",
+            "passed": true,
+            "value": 2895.4389,
+            "threshold": -2500
+          },
+          {
+            "requirement": "min_margin_pct",
+            "passed": true,
+            "value": 0.4226,
+            "threshold": 0.05
+          },
+          {
+            "requirement": "require_marginal_profit",
+            "passed": false,
+            "value": -60.62,
+            "threshold": 0
+          }
+        ],
+        "per_request": [
+          {
+            "request_id": "R01",
+            "dates": "Mon d14-d16",
+            "start_day": 14.0,
+            "end_day": 17.0,
+            "price": 3581.0,
+            "expected_contribution": 2642.33,
+            "marginal_value": 1951.9,
+            "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+          },
+          {
+            "request_id": "R02",
+            "dates": "Thu d10-d14",
+            "start_day": 10.0,
+            "end_day": 15.0,
+            "price": 2062.54,
+            "expected_contribution": 1493.41,
+            "marginal_value": 734.71,
+            "shared": "delivery east Thu d10, pickup east Tue d15"
+          },
+          {
+            "request_id": "R03",
+            "dates": "Sat d5-d8",
+            "start_day": 5.0,
+            "end_day": 9.0,
+            "price": 5333.95,
+            "expected_contribution": 3966.72,
+            "marginal_value": 2478.37,
+            "shared": "delivery south Sat d5, pickup south Wed d9"
+          },
+          {
+            "request_id": "R05",
+            "dates": "Tue d1-d2",
+            "start_day": 1.0,
+            "end_day": 3.0,
+            "price": 384.95,
+            "expected_contribution": 220.35,
+            "marginal_value": 33.34,
+            "shared": "delivery north Tue d1, pickup north Thu d3"
+          },
+          {
+            "request_id": "R07",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 419.78,
+            "expected_contribution": 247.01,
+            "marginal_value": 182.32,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R08",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 518.58,
+            "expected_contribution": 300.89,
+            "marginal_value": 269.62,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R09",
+            "dates": "Mon d7-d8",
+            "start_day": 7.0,
+            "end_day": 9.0,
+            "price": 543.25,
+            "expected_contribution": 333.51,
+            "marginal_value": 73.59,
+            "shared": "delivery south Mon d7, pickup south Wed d9"
+          },
+          {
+            "request_id": "R14",
+            "dates": "Mon d0-d1",
+            "start_day": 0.0,
+            "end_day": 2.0,
+            "price": 528.58,
+            "expected_contribution": 341.54,
+            "marginal_value": 303.88,
+            "shared": "-"
+          },
+          {
+            "request_id": "R15",
+            "dates": "Wed d16-d17",
+            "start_day": 16.0,
+            "end_day": 18.0,
+            "price": 455.88,
+            "expected_contribution": 282.74,
+            "marginal_value": 171.18,
+            "shared": "-"
+          },
+          {
+            "request_id": "R12",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 155.0,
+            "expected_contribution": -18.11,
+            "marginal_value": -60.62,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          }
+        ],
+        "shared_costs": [
+          {
+            "cost_item": "delivery downtown Mon d14",
+            "members": [
+              "R01",
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 506.48,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup downtown Thu d17",
+            "members": [
+              "R01"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 170.73,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery east Thu d10",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 247.84,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup east Tue d15",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 171.59,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Sat d5",
+            "members": [
+              "R03"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 492.57,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup south Wed d9",
+            "members": [
+              "R03",
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 349.2,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "delivery north Tue d1",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 1.0,
+            "expected_cost": 0.0,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup north Thu d3",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 162.09,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup downtown Wed d16",
+            "members": [
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 179.91,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Mon d7",
+            "members": [
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 235.37,
+            "max_instances": 1.0
+          }
+        ],
+        "n_sims": 4000
+      }
+    },
+    {
+      "modification": "R12 counter-offered at the computed minimum, $221",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            },
+            {
+              "request_id": "R12",
+              "shift": -2,
+              "price": 221.0
+            }
+          ]
+        },
+        "feasible": true,
+        "accepted": true,
+        "reasons": [],
+        "violations": [],
+        "expected_value": 5697.47,
+        "planning_value": 5568.33,
+        "components": {
+          "revenue": 13397.03,
+          "variable_costs": 3007.78,
+          "risk_costs": 517.81,
+          "shared_costs": 2515.78,
+          "displaced_profit": 1658.19
+        },
+        "distribution": {
+          "mean": 5697.47,
+          "std": 1491.7,
+          "p05": 2930.91,
+          "p50": 6012.07,
+          "p95": 7492.69,
+          "prob_profit": 0.99,
+          "cvar05": 1492.85,
+          "worst": -4344.9,
+          "mc_std_error": 23.59,
+          "robust_score": 4856.55
+        },
+        "requirement_checks": [
+          {
+            "requirement": "min_expected_value",
+            "passed": true,
+            "value": 5697.4716,
+            "threshold": 0
+          },
+          {
+            "requirement": "min_prob_profit",
+            "passed": true,
+            "value": 0.9932,
+            "threshold": 0.65
+          },
+          {
+            "requirement": "min_p05",
+            "passed": true,
+            "value": 2930.9128,
+            "threshold": -2500
+          },
+          {
+            "requirement": "min_margin_pct",
+            "passed": true,
+            "value": 0.4253,
+            "threshold": 0.05
+          },
+          {
+            "requirement": "require_marginal_profit",
+            "passed": true,
+            "value": 0.42,
+            "threshold": 0
+          }
+        ],
+        "per_request": [
+          {
+            "request_id": "R01",
+            "dates": "Mon d14-d16",
+            "start_day": 14.0,
+            "end_day": 17.0,
+            "price": 3581.0,
+            "expected_contribution": 2642.33,
+            "marginal_value": 1951.9,
+            "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+          },
+          {
+            "request_id": "R02",
+            "dates": "Thu d10-d14",
+            "start_day": 10.0,
+            "end_day": 15.0,
+            "price": 2062.54,
+            "expected_contribution": 1493.41,
+            "marginal_value": 734.71,
+            "shared": "delivery east Thu d10, pickup east Tue d15"
+          },
+          {
+            "request_id": "R03",
+            "dates": "Sat d5-d8",
+            "start_day": 5.0,
+            "end_day": 9.0,
+            "price": 5333.95,
+            "expected_contribution": 3966.72,
+            "marginal_value": 2478.37,
+            "shared": "delivery south Sat d5, pickup south Wed d9"
+          },
+          {
+            "request_id": "R05",
+            "dates": "Tue d1-d2",
+            "start_day": 1.0,
+            "end_day": 3.0,
+            "price": 384.95,
+            "expected_contribution": 220.35,
+            "marginal_value": 33.34,
+            "shared": "delivery north Tue d1, pickup north Thu d3"
+          },
+          {
+            "request_id": "R07",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 419.78,
+            "expected_contribution": 247.01,
+            "marginal_value": 182.32,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R08",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 518.58,
+            "expected_contribution": 300.89,
+            "marginal_value": 269.62,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R09",
+            "dates": "Mon d7-d8",
+            "start_day": 7.0,
+            "end_day": 9.0,
+            "price": 543.25,
+            "expected_contribution": 333.51,
+            "marginal_value": 73.59,
+            "shared": "delivery south Mon d7, pickup south Wed d9"
+          },
+          {
+            "request_id": "R14",
+            "dates": "Mon d0-d1",
+            "start_day": 0.0,
+            "end_day": 2.0,
+            "price": 528.58,
+            "expected_contribution": 341.54,
+            "marginal_value": 303.88,
+            "shared": "-"
+          },
+          {
+            "request_id": "R15",
+            "dates": "Wed d16-d17",
+            "start_day": 16.0,
+            "end_day": 18.0,
+            "price": 455.88,
+            "expected_contribution": 282.74,
+            "marginal_value": 171.18,
+            "shared": "-"
+          },
+          {
+            "request_id": "R12",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 221.0,
+            "expected_contribution": 42.93,
+            "marginal_value": 0.42,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          }
+        ],
+        "shared_costs": [
+          {
+            "cost_item": "delivery downtown Mon d14",
+            "members": [
+              "R01",
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 506.48,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup downtown Thu d17",
+            "members": [
+              "R01"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 170.73,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery east Thu d10",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 247.84,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup east Tue d15",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 171.59,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Sat d5",
+            "members": [
+              "R03"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 492.57,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup south Wed d9",
+            "members": [
+              "R03",
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 349.2,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "delivery north Tue d1",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 1.0,
+            "expected_cost": 0.0,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup north Thu d3",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 162.09,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup downtown Wed d16",
+            "members": [
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 179.91,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Mon d7",
+            "members": [
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 235.37,
+            "max_instances": 1.0
+          }
+        ],
+        "n_sims": 4000
+      }
+    },
+    {
+      "modification": "Also accept R10 as requested",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R12",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            },
+            {
+              "request_id": "R10",
+              "shift": 0
+            }
+          ]
+        },
+        "feasible": false,
+        "accepted": false,
+        "reasons": [
+          "trencher over capacity on Sat d5 (short by up to 1 unit)"
+        ],
+        "violations": [
+          "trencher over capacity on Sat d5 (short by up to 1 unit)"
+        ],
+        "expected_value": NaN,
+        "planning_value": NaN,
+        "components": {},
+        "distribution": {},
+        "requirement_checks": [],
+        "per_request": [],
+        "shared_costs": [],
+        "n_sims": 0
+      }
+    },
+    {
+      "modification": "Move R01 by +3 days without asking",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R12",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            },
+            {
+              "request_id": "R01",
+              "shift": 3
+            }
+          ]
+        },
+        "feasible": false,
+        "accepted": false,
+        "reasons": [
+          "R01: customer does not accept a +3-day shift (allowed: [-1, 0])"
+        ],
+        "violations": [
+          "R01: customer does not accept a +3-day shift (allowed: [-1, 0])"
+        ],
+        "expected_value": NaN,
+        "planning_value": NaN,
+        "components": {},
+        "distribution": {},
+        "requirement_checks": [],
+        "per_request": [],
+        "shared_costs": [],
+        "n_sims": 0
+      }
+    },
+    {
+      "modification": "Fuel/driver costs +25% and walk-in demand +20% (same plan)",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R12",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            }
+          ]
+        },
+        "feasible": true,
+        "accepted": false,
+        "reasons": [
+          "R05 loses $15 at the margin: the plan is worth more without it"
+        ],
+        "violations": [],
+        "expected_value": 4972.32,
+        "planning_value": 4808.58,
+        "components": {
+          "revenue": 13732.25,
+          "variable_costs": 3007.78,
+          "risk_costs": 517.81,
+          "shared_costs": 3144.72,
+          "displaced_profit": 2089.62
+        },
+        "distribution": {
+          "mean": 4972.32,
+          "std": 1527.98,
+          "p05": 2200.16,
+          "p50": 5253.62,
+          "p95": 6889.65,
+          "prob_profit": 0.99,
+          "cvar05": 695.87,
+          "worst": -6089.52,
+          "mc_std_error": 24.16,
+          "robust_score": 4117.03
+        },
+        "requirement_checks": [
+          {
+            "requirement": "min_expected_value",
+            "passed": true,
+            "value": 4972.323,
+            "threshold": 0
+          },
+          {
+            "requirement": "min_prob_profit",
+            "passed": true,
+            "value": 0.9872,
+            "threshold": 0.65
+          },
+          {
+            "requirement": "min_p05",
+            "passed": true,
+            "value": 2200.1647,
+            "threshold": -2500
+          },
+          {
+            "requirement": "min_margin_pct",
+            "passed": true,
+            "value": 0.3621,
+            "threshold": 0.05
+          },
+          {
+            "requirement": "require_marginal_profit",
+            "passed": false,
+            "value": -15.21,
+            "threshold": 0
+          }
+        ],
+        "per_request": [
+          {
+            "request_id": "R01",
+            "dates": "Mon d14-d16",
+            "start_day": 14.0,
+            "end_day": 17.0,
+            "price": 3581.0,
+            "expected_contribution": 2642.33,
+            "marginal_value": 1744.97,
+            "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+          },
+          {
+            "request_id": "R02",
+            "dates": "Thu d10-d14",
+            "start_day": 10.0,
+            "end_day": 15.0,
+            "price": 2062.54,
+            "expected_contribution": 1493.41,
+            "marginal_value": 537.95,
+            "shared": "delivery east Thu d10, pickup east Tue d15"
+          },
+          {
+            "request_id": "R03",
+            "dates": "Sat d5-d8",
+            "start_day": 5.0,
+            "end_day": 9.0,
+            "price": 5333.95,
+            "expected_contribution": 3966.72,
+            "marginal_value": 2140.53,
+            "shared": "delivery south Sat d5, pickup south Wed d9"
+          },
+          {
+            "request_id": "R05",
+            "dates": "Tue d1-d2",
+            "start_day": 1.0,
+            "end_day": 3.0,
+            "price": 384.95,
+            "expected_contribution": 220.35,
+            "marginal_value": -15.21,
+            "shared": "delivery north Tue d1, pickup north Thu d3"
+          },
+          {
+            "request_id": "R07",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 419.78,
+            "expected_contribution": 247.01,
+            "marginal_value": 170.29,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R08",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 518.58,
+            "expected_contribution": 300.89,
+            "marginal_value": 254.77,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R09",
+            "dates": "Mon d7-d8",
+            "start_day": 7.0,
+            "end_day": 9.0,
+            "price": 543.25,
+            "expected_contribution": 333.51,
+            "marginal_value": 5.86,
+            "shared": "delivery south Mon d7, pickup south Wed d9"
+          },
+          {
+            "request_id": "R12",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 583.5,
+            "expected_contribution": 378.16,
+            "marginal_value": 318.6,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R14",
+            "dates": "Mon d0-d1",
+            "start_day": 0.0,
+            "end_day": 2.0,
+            "price": 528.58,
+            "expected_contribution": 341.54,
+            "marginal_value": 284.21,
+            "shared": "-"
+          },
+          {
+            "request_id": "R15",
+            "dates": "Wed d16-d17",
+            "start_day": 16.0,
+            "end_day": 18.0,
+            "price": 455.88,
+            "expected_contribution": 282.74,
+            "marginal_value": 156.87,
+            "shared": "-"
+          }
+        ],
+        "shared_costs": [
+          {
+            "cost_item": "delivery downtown Mon d14",
+            "members": [
+              "R01",
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 633.1,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup downtown Thu d17",
+            "members": [
+              "R01"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 213.41,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery east Thu d10",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 309.81,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup east Tue d15",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 214.48,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Sat d5",
+            "members": [
+              "R03"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 615.71,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup south Wed d9",
+            "members": [
+              "R03",
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 436.5,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "delivery north Tue d1",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 1.0,
+            "expected_cost": 0.0,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup north Thu d3",
+            "members": [
+              "R05"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 202.61,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup downtown Wed d16",
+            "members": [
+              "R07",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 224.89,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery south Mon d7",
+            "members": [
+              "R09"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 294.21,
+            "max_instances": 1.0
+          }
+        ],
+        "n_sims": 4000
+      }
+    },
+    {
+      "modification": "One trencher breaks down for the whole horizon (same plan)",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": 2
+            },
+            {
+              "request_id": "R03",
+              "shift": 0
+            },
+            {
+              "request_id": "R05",
+              "shift": -2
+            },
+            {
+              "request_id": "R07",
+              "shift": 0
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R09",
+              "shift": -2
+            },
+            {
+              "request_id": "R12",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": 0
+            }
+          ]
+        },
+        "feasible": false,
+        "accepted": false,
+        "reasons": [
+          "trencher over capacity on Sat d5, Sun d6, Mon d7, Tue d8, Mon d14, Wed d16, Thu d17 (short by up to 1 unit)"
+        ],
+        "violations": [
+          "trencher over capacity on Sat d5, Sun d6, Mon d7, Tue d8, Mon d14, Wed d16, Thu d17 (short by up to 1 unit)"
+        ],
+        "expected_value": NaN,
+        "planning_value": NaN,
+        "components": {},
+        "distribution": {},
+        "requirement_checks": [],
+        "per_request": [],
+        "shared_costs": [],
+        "n_sims": 0
+      }
+    },
+    {
+      "modification": "Re-optimized after the breakdown: R01, R02 shift-2, R08, R12 shift-2, R14 shift-2, R15 shift-2",
+      "evaluation": {
+        "arrangement": {
+          "label": "Plan A",
+          "selections": [
+            {
+              "request_id": "R01",
+              "shift": 0
+            },
+            {
+              "request_id": "R02",
+              "shift": -2
+            },
+            {
+              "request_id": "R08",
+              "shift": 0
+            },
+            {
+              "request_id": "R12",
+              "shift": -2
+            },
+            {
+              "request_id": "R14",
+              "shift": -2
+            },
+            {
+              "request_id": "R15",
+              "shift": -2
+            }
+          ]
+        },
+        "feasible": true,
+        "accepted": true,
+        "reasons": [],
+        "violations": [],
+        "expected_value": 3388.12,
+        "planning_value": 3329.26,
+        "components": {
+          "revenue": 7340.22,
+          "variable_costs": 1646.09,
+          "risk_costs": 285.77,
+          "shared_costs": 1272.92,
+          "displaced_profit": 747.32
+        },
+        "distribution": {
+          "mean": 3388.12,
+          "std": 1004.56,
+          "p05": 1537.91,
+          "p50": 3628.74,
+          "p95": 4469.54,
+          "prob_profit": 0.99,
+          "cvar05": 377.77,
+          "worst": -7531.53,
+          "mc_std_error": 15.88,
+          "robust_score": 2786.05
+        },
+        "requirement_checks": [
+          {
+            "requirement": "min_expected_value",
+            "passed": true,
+            "value": 3388.1183,
+            "threshold": 0
+          },
+          {
+            "requirement": "min_prob_profit",
+            "passed": true,
+            "value": 0.9882,
+            "threshold": 0.65
+          },
+          {
+            "requirement": "min_p05",
+            "passed": true,
+            "value": 1537.9144,
+            "threshold": -2500
+          },
+          {
+            "requirement": "min_margin_pct",
+            "passed": true,
+            "value": 0.4616,
+            "threshold": 0.05
+          },
+          {
+            "requirement": "require_marginal_profit",
+            "passed": true,
+            "value": 150.09,
+            "threshold": 0
+          }
+        ],
+        "per_request": [
+          {
+            "request_id": "R01",
+            "dates": "Mon d14-d16",
+            "start_day": 14.0,
+            "end_day": 17.0,
+            "price": 3581.0,
+            "expected_contribution": 2642.33,
+            "marginal_value": 1951.9,
+            "shared": "delivery downtown Mon d14, pickup downtown Thu d17"
+          },
+          {
+            "request_id": "R02",
+            "dates": "Sun d6-d10",
+            "start_day": 6.0,
+            "end_day": 11.0,
+            "price": 2062.54,
+            "expected_contribution": 1493.41,
+            "marginal_value": 761.89,
+            "shared": "delivery east Sun d6, pickup east Fri d11"
+          },
+          {
+            "request_id": "R08",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 518.58,
+            "expected_contribution": 300.89,
+            "marginal_value": 239.04,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R12",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 583.5,
+            "expected_contribution": 378.16,
+            "marginal_value": 325.06,
+            "shared": "delivery downtown Mon d14, pickup downtown Wed d16"
+          },
+          {
+            "request_id": "R14",
+            "dates": "Mon d0-d1",
+            "start_day": 0.0,
+            "end_day": 2.0,
+            "price": 528.58,
+            "expected_contribution": 341.54,
+            "marginal_value": 303.88,
+            "shared": "-"
+          },
+          {
+            "request_id": "R15",
+            "dates": "Mon d14-d15",
+            "start_day": 14.0,
+            "end_day": 16.0,
+            "price": 423.06,
+            "expected_contribution": 252.02,
+            "marginal_value": 150.09,
+            "shared": "-"
+          }
+        ],
+        "shared_costs": [
+          {
+            "cost_item": "delivery downtown Mon d14",
+            "members": [
+              "R01",
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 504.33,
+            "max_instances": 2.0
+          },
+          {
+            "cost_item": "pickup downtown Thu d17",
+            "members": [
+              "R01"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 170.73,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "delivery east Sun d6",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 247.84,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup east Fri d11",
+            "members": [
+              "R02"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 171.59,
+            "max_instances": 1.0
+          },
+          {
+            "cost_item": "pickup downtown Wed d16",
+            "members": [
+              "R08",
+              "R12"
+            ],
+            "already_paid_by_existing": 0.0,
+            "expected_cost": 178.43,
+            "max_instances": 1.0
+          }
+        ],
+        "n_sims": 4000
+      }
+    }
+  ]
+}

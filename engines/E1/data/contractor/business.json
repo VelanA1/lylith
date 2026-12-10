@@ -1,0 +1,381 @@
+{
+  "business": {
+    "id": "biz_contractor",
+    "name": "Ridge Line Renovations",
+    "business_type": "general_contractor",
+    "description": {
+      "status": "known",
+      "value": "Residential remodels and decks",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    "location": {
+      "status": "known",
+      "value": "Bellefonte, PA",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    "operating_hours": {
+      "status": "missing",
+      "source_ids": []
+    }
+  },
+  "resources": [
+    {
+      "id": "res_tom",
+      "kind": "employee",
+      "name": "Tom (lead carpenter)",
+      "skills": [
+        "carpentry",
+        "project lead"
+      ],
+      "capacity": {
+        "status": "known",
+        "value": 45,
+        "unit": "hours/week (Apr-Nov)",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 38,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_carpenters",
+      "kind": "employee",
+      "name": "Carpenters (2)",
+      "skills": [
+        "carpentry"
+      ],
+      "capacity": {
+        "status": "known",
+        "value": 90,
+        "unit": "hours/week (Apr-Nov)",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 28,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_apprentice",
+      "kind": "employee",
+      "name": "Apprentice",
+      "skills": [
+        "labor"
+      ],
+      "capacity": {
+        "status": "known",
+        "value": 45,
+        "unit": "hours/week (Apr-Nov)",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 18,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_truck",
+      "kind": "vehicle",
+      "name": "Work truck",
+      "capacity": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 650,
+        "unit": "USD/month",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_trailer",
+      "kind": "equipment",
+      "name": "Dump trailer",
+      "capacity": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "cost_rate": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_skid",
+      "kind": "equipment",
+      "name": "Skid steer (rented)",
+      "capacity": {
+        "status": "assumed",
+        "value": 1,
+        "unit": "units",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 310,
+        "unit": "USD/day",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp_ins",
+      "category": "insurance",
+      "amount": {
+        "status": "known",
+        "value": 900,
+        "unit": "USD",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "frequency": "monthly",
+      "fixed_or_variable": "fixed",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "exp_truck",
+      "category": "vehicle loan",
+      "amount": {
+        "status": "known",
+        "value": 650,
+        "unit": "USD",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "frequency": "monthly",
+      "fixed_or_variable": "fixed",
+      "linked_resource_id": "res_truck",
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "id": "com_hendricks",
+      "kind": "service_contract",
+      "status": "in_progress",
+      "counterparty": "Hendricks family",
+      "description": "Bathroom remodel",
+      "start": {
+        "status": "known",
+        "value": "2026-11-03",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "due": {
+        "status": "known",
+        "value": "2026-12-19",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "price": {
+        "status": "known",
+        "value": 24500,
+        "unit": "USD",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "quantity": {
+        "status": "known",
+        "value": 1,
+        "unit": "project",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "obligations": [
+        {
+          "status": "known",
+          "value": "Pay $100/day if completion is after Dec 19 (except owner changes or backorders)",
+          "source_ids": [
+            "src_002"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "status": "known",
+          "value": "30% deposit, 40% at rough-in, 30% at completion",
+          "source_ids": [
+            "src_002"
+          ]
+        },
+        {
+          "status": "known",
+          "value": "Owner supplies tile",
+          "source_ids": [
+            "src_002"
+          ]
+        }
+      ],
+      "source_ids": [
+        "src_002"
+      ]
+    },
+    {
+      "id": "com_alvarez_deck",
+      "kind": "customer_request",
+      "status": "requested",
+      "counterparty": "J. Alvarez",
+      "description": "16x20 composite deck in Boalsburg",
+      "due": {
+        "status": "estimated",
+        "value": "2027-05-31",
+        "confidence": 0.7,
+        "source_ids": [
+          "src_003"
+        ],
+        "evidence_quote": "by Memorial Day"
+      },
+      "price": {
+        "status": "estimated",
+        "value": 30000,
+        "unit": "USD",
+        "confidence": 0.5,
+        "source_ids": [
+          "src_003"
+        ],
+        "evidence_quote": "about $30k set aside"
+      },
+      "quantity": {
+        "status": "known",
+        "value": 320,
+        "unit": "sq ft",
+        "source_ids": [
+          "src_003"
+        ]
+      },
+      "source_ids": [
+        "src_003"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "con_winter_exterior",
+      "kind": "time",
+      "rule": "No exterior starts between Dec 15 and Mar 1",
+      "hard": true,
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "con_crew_hours",
+      "kind": "capacity",
+      "rule": "Crew has 180 hours/week Apr-Nov, 140 in winter",
+      "hard": true,
+      "machine_form": {
+        "metric": "crew_hours_per_week",
+        "operator": "<=",
+        "limit": 180,
+        "unit": "hours"
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_001",
+      "type": "business_description",
+      "title": "Owner's business description",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "contractor/documents/description.txt"
+    },
+    {
+      "id": "src_002",
+      "type": "agreement",
+      "title": "Hendricks bathroom contract",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "contractor/documents/agreement_client.txt"
+    },
+    {
+      "id": "src_003",
+      "type": "email",
+      "title": "Alvarez deck inquiry",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "contractor/documents/email_request_1.txt"
+    }
+  ],
+  "schema_version": "0.1",
+  "missing_information": [
+    {
+      "path": "business.operating_hours",
+      "reason": "marked missing"
+    },
+    {
+      "path": "resources[3].capacity",
+      "reason": "marked missing"
+    },
+    {
+      "path": "resources[4].capacity",
+      "reason": "marked missing"
+    },
+    {
+      "path": "resources[4].cost_rate",
+      "reason": "marked missing"
+    }
+  ]
+}

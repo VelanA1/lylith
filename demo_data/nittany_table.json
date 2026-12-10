@@ -1,0 +1,2328 @@
+{
+ "schema_version": "0.1",
+ "business": {
+  "id": "biz_nittany_table",
+  "name": "Nittany Table Catering",
+  "business_type": "catering",
+  "description": {
+   "status": "known",
+   "value": "Family-run caterer for weddings, university and corporate events",
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  "location": {
+   "status": "known",
+   "value": "State College, PA",
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  "operating_hours": {
+   "status": "known",
+   "value": "Tue-Sun (Mondays closed)",
+   "source_ids": [
+    "src_001"
+   ]
+  }
+ },
+ "resources": [
+  {
+   "id": "res_kitchen",
+   "kind": "space",
+   "name": "Commercial kitchen (Atherton St)",
+   "capacity": {
+    "status": "known",
+    "value": 250,
+    "unit": "plated meals/day",
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "about 250 plated meals a day"
+   },
+   "cost_rate": {
+    "status": "known",
+    "value": 2800,
+    "unit": "USD/month",
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "Kitchen rent is $2,800 a month"
+   },
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  {
+   "id": "res_cooks",
+   "kind": "employee",
+   "name": "Cooks (Maria, Dev + 3 part-time)",
+   "skills": [
+    "cooking"
+   ],
+   "capacity": {
+    "status": "known",
+    "value": 5,
+    "unit": "cooks/day",
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "We have five cooks"
+   },
+   "cost_rate": {
+    "status": "known",
+    "value": 22,
+    "unit": "USD/hour",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "chef"
+   }
+  },
+  {
+   "id": "res_servers",
+   "kind": "employee",
+   "name": "Part-time server pool",
+   "skills": [
+    "serving"
+   ],
+   "capacity": {
+    "status": "assumed",
+    "value": 8,
+    "unit": "servers/day",
+    "confidence": 0.5,
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "usually about eight"
+   },
+   "cost_rate": {
+    "status": "known",
+    "value": 16,
+    "unit": "USD/hour",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "server"
+   }
+  },
+  {
+   "id": "res_lead_sam",
+   "kind": "employee",
+   "name": "Sam (event lead)",
+   "skills": [
+    "event management"
+   ],
+   "capacity": {
+    "status": "assumed",
+    "value": 40,
+    "unit": "hours/week",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "cost_rate": {
+    "status": "known",
+    "value": 26,
+    "unit": "USD/hour",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  {
+   "id": "res_vans",
+   "kind": "vehicle",
+   "name": "Refrigerated vans",
+   "capacity": {
+    "status": "known",
+    "value": 2,
+    "unit": "vans",
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "We own two refrigerated vans"
+   },
+   "cost_rate": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "van"
+   }
+  }
+ ],
+ "expenses": [
+  {
+   "id": "exp_rent",
+   "category": "rent",
+   "amount": {
+    "status": "known",
+    "value": 2800,
+    "unit": "USD/month",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "frequency": "monthly",
+   "fixed_or_variable": "fixed",
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  {
+   "id": "exp_produce",
+   "category": "ingredients",
+   "amount": {
+    "status": "known",
+    "value": 1500,
+    "unit": "USD/month minimum",
+    "source_ids": [
+     "src_002"
+    ],
+    "evidence_quote": "at least $1,500 of produce per month"
+   },
+   "frequency": "monthly",
+   "fixed_or_variable": "variable",
+   "source_ids": [
+    "src_002"
+   ]
+  },
+  {
+   "id": "exp_kitchen_open",
+   "category": "kitchen opening on a closed day",
+   "frequency": "daily",
+   "amount": {
+    "status": "estimated",
+    "value": 650,
+    "unit": "USD/day",
+    "source_ids": [
+     "src_001"
+    ],
+    "evidence_quote": "opening the kitchen on a Monday costs us about $650"
+   },
+   "fixed_or_variable": "variable",
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "shared_cost": "kitchen_open"
+   }
+  },
+  {
+   "id": "exp_delivery_route",
+   "category": "van delivery route",
+   "frequency": "one_time",
+   "amount": {
+    "status": "estimated",
+    "value": 110,
+    "unit": "USD/route",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "fixed_or_variable": "variable",
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "shared_cost": "delivery_route"
+   }
+  }
+ ],
+ "constraints": [
+  {
+   "id": "con_max_guests",
+   "kind": "policy",
+   "rule": "No events over 300 guests",
+   "hard": false,
+   "machine_form": {
+    "metric": "guests_per_event",
+    "operator": "<=",
+    "limit": 300,
+    "unit": "guests"
+   },
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  {
+   "id": "con_closed_monday",
+   "kind": "time",
+   "rule": "Closed on Mondays",
+   "hard": true,
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  {
+   "id": "con_delivery_days",
+   "kind": "contractual",
+   "rule": "Produce arrives Tuesday and Friday mornings only",
+   "applies_to": [
+    "com_keystone"
+   ],
+   "hard": true,
+   "source_ids": [
+    "src_002"
+   ]
+  },
+  {
+   "id": "con_kitchen_cap",
+   "kind": "capacity",
+   "rule": "Kitchen makes at most 250 plated meals a day",
+   "applies_to": [
+    "res_kitchen"
+   ],
+   "hard": true,
+   "machine_form": {
+    "metric": "plated_meals_per_day",
+    "operator": "<=",
+    "limit": 250,
+    "unit": "meals"
+   },
+   "source_ids": [
+    "src_001"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_001",
+   "type": "business_description",
+   "title": "Owner's business description",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true,
+   "raw_text_path": "documents/nittany_description.txt"
+  },
+  {
+   "id": "src_002",
+   "type": "agreement",
+   "title": "Keystone Produce supply agreement",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true,
+   "raw_text_path": "documents/nittany_supplier_agreement.txt"
+  },
+  {
+   "id": "src_004",
+   "type": "email",
+   "title": "Kelly wedding inquiry",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true,
+   "raw_text_path": "documents/nittany_kelly_wedding.txt"
+  },
+  {
+   "id": "src_sched",
+   "type": "schedule",
+   "title": "Booking calendar export (standing contract + open requests)",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true
+  },
+  {
+   "id": "src_hist",
+   "type": "historical_record",
+   "title": "Past invoices and quote log, 2026 (accounting export)",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true
+  }
+ ],
+ "commitments": [
+  {
+   "id": "com_keystone",
+   "kind": "supplier_agreement",
+   "status": "accepted",
+   "counterparty": "Keystone Produce Co.",
+   "description": "Produce supply for 2026",
+   "start": {
+    "status": "known",
+    "value": "2026-01-01",
+    "source_ids": [
+     "src_002"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2026-12-31",
+    "source_ids": [
+     "src_002"
+    ]
+   },
+   "price": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "quantity": {
+    "status": "known",
+    "value": 1500,
+    "unit": "USD/month minimum",
+    "source_ids": [
+     "src_002"
+    ]
+   },
+   "obligations": [
+    {
+     "status": "known",
+     "value": "Buy at least $1,500 of produce per month",
+     "source_ids": [
+      "src_002"
+     ]
+    },
+    {
+     "status": "known",
+     "value": "Pay within 30 days or pay 2% monthly late fee",
+     "source_ids": [
+      "src_002"
+     ]
+    }
+   ],
+   "rights": [
+    {
+     "status": "known",
+     "value": "7% discount on orders over $800 placed 5 days ahead",
+     "source_ids": [
+      "src_002"
+     ]
+    }
+   ],
+   "source_ids": [
+    "src_002"
+   ]
+  },
+  {
+   "id": "com_kelly_wedding",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "Kelly R.",
+   "description": "Wedding plated dinner, two entrees; rejected because over 300-guest limit",
+   "due": {
+    "status": "known",
+    "value": "2027-06-20",
+    "source_ids": [
+     "src_004"
+    ]
+   },
+   "price": {
+    "status": "estimated",
+    "value": 60,
+    "unit": "USD/person",
+    "source_ids": [
+     "src_004"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 340,
+    "unit": "guests",
+    "source_ids": [
+     "src_004"
+    ]
+   },
+   "source_ids": [
+    "src_004"
+   ]
+  },
+  {
+   "id": "com_s1",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-12",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-12",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 1,
+    "end_day": 2,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S1"
+   }
+  },
+  {
+   "id": "com_s2",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 2,
+    "end_day": 3,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S2"
+   }
+  },
+  {
+   "id": "com_s3",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-14",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-14",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 3,
+    "end_day": 4,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S3"
+   }
+  },
+  {
+   "id": "com_s4",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 4,
+    "end_day": 5,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S4"
+   }
+  },
+  {
+   "id": "com_s5",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 5,
+    "end_day": 6,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S5"
+   }
+  },
+  {
+   "id": "com_s6",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-17",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-17",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 6,
+    "end_day": 7,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S6"
+   }
+  },
+  {
+   "id": "com_s8",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 8,
+    "end_day": 9,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S8"
+   }
+  },
+  {
+   "id": "com_s9",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-20",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-20",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 9,
+    "end_day": 10,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S9"
+   }
+  },
+  {
+   "id": "com_s10",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 10,
+    "end_day": 11,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S10"
+   }
+  },
+  {
+   "id": "com_s11",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-22",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-22",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 11,
+    "end_day": 12,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S11"
+   }
+  },
+  {
+   "id": "com_s12",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-23",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-23",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 12,
+    "end_day": 13,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S12"
+   }
+  },
+  {
+   "id": "com_s13",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "University dining standing lunch contract",
+   "description": "University dining standing lunch contract",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-24",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-24",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1850,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 160,
+    "unit": "meals",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 3,
+     "server": 4
+    },
+    "start_day": 13,
+    "end_day": 14,
+    "zone": "restaurant",
+    "uses": [
+     "kitchen_open"
+    ],
+    "e3_id": "S13"
+   }
+  },
+  {
+   "id": "com_c01",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "events@engr.example.edu",
+   "description": "College of Engineering awards dinner",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 4011.55,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 2194.16,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 2,
+     "van": 1,
+     "server": 3
+    },
+    "start_day": 10,
+    "end_day": 11,
+    "zone": "campus",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 1203,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.05
+    },
+    "e3_id": "C01",
+    "channel": "university_portal",
+    "distance_miles": 2.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 120,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c02",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "suites@athletics.example.edu",
+   "description": "Stadium club reception",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 4781.53,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 2471.35,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 2,
+     "van": 1,
+     "server": 3
+    },
+    "start_day": 8,
+    "end_day": 9,
+    "zone": "campus",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 1434,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C02",
+    "channel": "university_portal",
+    "distance_miles": 2.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 137,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c03",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "gradschool@example.edu",
+   "description": "Graduate seminar lunch",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 2225.48,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 1121.17,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1,
+     "server": 1
+    },
+    "start_day": 5,
+    "end_day": 6,
+    "zone": "campus",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 668,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C03",
+    "channel": "email",
+    "distance_miles": 2.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 53,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c04",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "rotary.sc@example.org",
+   "description": "Downtown Rotary breakfast",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-12",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-12",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 2077.94,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 1068.06,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1,
+     "server": 1
+    },
+    "start_day": 1,
+    "end_day": 2,
+    "zone": "downtown",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 623,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.05
+    },
+    "e3_id": "C04",
+    "channel": "phone",
+    "distance_miles": 1.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 59,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c05",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "alumni@ist.example.edu",
+   "description": "IST alumni gala",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 4755.11,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 2461.84,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 2,
+     "van": 1,
+     "server": 3
+    },
+    "start_day": 4,
+    "end_day": 5,
+    "zone": "campus",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 1427,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      1
+     ],
+     "discount_per_day": 0.05
+    },
+    "e3_id": "C05",
+    "channel": "referral",
+    "distance_miles": 2.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 137,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c06",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "hello@allenstgallery.example.com",
+   "description": "Allen St. gallery opening",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-23",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-23",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 3134.42,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 1768.39,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 2,
+     "van": 1,
+     "server": 2
+    },
+    "start_day": 12,
+    "end_day": 13,
+    "zone": "downtown",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 940,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      1
+     ],
+     "discount_per_day": 0.05
+    },
+    "e3_id": "C06",
+    "channel": "website",
+    "distance_miles": 1.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 102,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c07",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "admin@boalsburglaw.example.com",
+   "description": "Boalsburg law office lunch",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-18",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-18",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1541.12,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 874.8,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1,
+     "server": 1
+    },
+    "start_day": 7,
+    "end_day": 8,
+    "zone": "suburbs",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 462,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C07",
+    "channel": "email",
+    "distance_miles": 9.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 38,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_c08",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "officers@studentsociety.example.edu",
+   "description": "Student society Monday lunch",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1106.36,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 608.29,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1
+    },
+    "start_day": 0,
+    "end_day": 1,
+    "zone": "campus",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 332,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C08",
+    "channel": "website",
+    "distance_miles": 2.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 29,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: kitchen is closed on Mondays and one lunch cannot cover opening it."
+  },
+  {
+   "id": "com_c09",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "hr@centrebank.example.com",
+   "description": "Downtown bank staff lunch",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1874.29,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 994.74,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1,
+     "server": 1
+    },
+    "start_day": 0,
+    "end_day": 1,
+    "zone": "downtown",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 562,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C09",
+    "channel": "phone",
+    "distance_miles": 1.5
+   },
+   "quantity": {
+    "status": "known",
+    "value": 46,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: kitchen is closed on Mondays and one lunch cannot cover opening it."
+  },
+  {
+   "id": "com_c10",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "office@pinegroveclinic.example.com",
+   "description": "Pine Grove clinic staff lunch",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-11",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 1420.44,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 831.36,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "chef": 1,
+     "van": 1,
+     "server": 1
+    },
+    "start_day": 0,
+    "end_day": 1,
+    "zone": "suburbs",
+    "uses": [
+     "kitchen_open",
+     "delivery_route"
+    ],
+    "cancel_prob": 0.06,
+    "deposit_fraction": 0.3,
+    "risks": [
+     {
+      "name": "late delivery refund",
+      "probability": 0.05,
+      "cost_mean": 426,
+      "cost_cv": 0.4
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "C10",
+    "channel": "email",
+    "distance_miles": 9.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 47,
+    "unit": "guests",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: kitchen is closed on Mondays and one lunch cannot cover opening it."
+  }
+ ],
+ "history": {
+  "source_id": "src_hist",
+  "jobs": [
+   {
+    "job_id": "J001",
+    "date": "2026-02-15",
+    "size": 85,
+    "distance_miles": 3.8,
+    "owner_estimate_usd": 1275.48,
+    "actual_cost_usd": 1262.21,
+    "days_to_payment": 20.6,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J002",
+    "date": "2026-03-25",
+    "size": 61,
+    "distance_miles": 3.6,
+    "owner_estimate_usd": 920.57,
+    "actual_cost_usd": 886.18,
+    "days_to_payment": 20.4,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J003",
+    "date": "2026-04-29",
+    "size": 45,
+    "distance_miles": 3.8,
+    "owner_estimate_usd": 675.22,
+    "actual_cost_usd": 715.91,
+    "days_to_payment": 39.4,
+    "paid": true,
+    "channel": "referral"
+   },
+   {
+    "job_id": "J004",
+    "date": "2026-05-31",
+    "size": 36,
+    "distance_miles": 6.9,
+    "owner_estimate_usd": 547.09,
+    "actual_cost_usd": 520.24,
+    "days_to_payment": 13.0,
+    "paid": true,
+    "channel": "university_portal"
+   },
+   {
+    "job_id": "J005",
+    "date": "2026-07-01",
+    "size": 49,
+    "distance_miles": 2.9,
+    "owner_estimate_usd": 730.77,
+    "actual_cost_usd": 723.1,
+    "days_to_payment": 1.4,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J006",
+    "date": "2026-07-29",
+    "size": 46,
+    "distance_miles": 3.7,
+    "owner_estimate_usd": 683.98,
+    "actual_cost_usd": 569.87,
+    "days_to_payment": 5.2,
+    "paid": true,
+    "channel": "university_portal"
+   },
+   {
+    "job_id": "J007",
+    "date": "2026-08-24",
+    "size": 88,
+    "distance_miles": 8.5,
+    "owner_estimate_usd": 1315.53,
+    "actual_cost_usd": 1727.44,
+    "days_to_payment": 29.7,
+    "paid": true,
+    "channel": "university_portal"
+   },
+   {
+    "job_id": "J008",
+    "date": "2026-09-17",
+    "size": 105,
+    "distance_miles": 3.1,
+    "owner_estimate_usd": 1568.76,
+    "actual_cost_usd": 2197.86,
+    "days_to_payment": 7.7,
+    "paid": true,
+    "channel": "university_portal"
+   },
+   {
+    "job_id": "J009",
+    "date": "2026-10-08",
+    "size": 40,
+    "distance_miles": 3.7,
+    "owner_estimate_usd": 599.14,
+    "actual_cost_usd": 791.69,
+    "days_to_payment": 4.3,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J010",
+    "date": "2026-10-27",
+    "size": 157,
+    "distance_miles": 4.9,
+    "owner_estimate_usd": 2353.83,
+    "actual_cost_usd": 2207.3,
+    "days_to_payment": 13.4,
+    "paid": true,
+    "channel": "university_portal"
+   },
+   {
+    "job_id": "J011",
+    "date": "2026-11-13",
+    "size": 55,
+    "distance_miles": 2.1,
+    "owner_estimate_usd": 826.61,
+    "actual_cost_usd": 734.31,
+    "days_to_payment": 33.4,
+    "paid": true,
+    "channel": "email"
+   },
+   {
+    "job_id": "J012",
+    "date": "2026-11-28",
+    "size": 86,
+    "distance_miles": 1.9,
+    "owner_estimate_usd": 1283.41,
+    "actual_cost_usd": 1200.23,
+    "days_to_payment": 31.7,
+    "paid": true,
+    "channel": "referral"
+   },
+   {
+    "job_id": "J013",
+    "date": "2026-12-10",
+    "size": 55,
+    "distance_miles": 2.4,
+    "owner_estimate_usd": 818.6,
+    "actual_cost_usd": 738.36,
+    "days_to_payment": 19.0,
+    "paid": true,
+    "channel": "email"
+   },
+   {
+    "job_id": "J014",
+    "date": "2026-12-20",
+    "size": 74,
+    "distance_miles": 2.9,
+    "owner_estimate_usd": 1113.1,
+    "actual_cost_usd": 1201.86,
+    "days_to_payment": 8.2,
+    "paid": true,
+    "channel": "referral"
+   },
+   {
+    "job_id": "J015",
+    "date": "2026-12-28",
+    "size": 34,
+    "distance_miles": 8.0,
+    "owner_estimate_usd": 513.56,
+    "actual_cost_usd": 613.17,
+    "days_to_payment": 14.0,
+    "paid": false,
+    "channel": "website"
+   },
+   {
+    "job_id": "J016",
+    "date": "2027-01-03",
+    "size": 91,
+    "distance_miles": 3.1,
+    "owner_estimate_usd": 1359.98,
+    "actual_cost_usd": 1602.66,
+    "days_to_payment": 8.0,
+    "paid": false,
+    "channel": "website"
+   },
+   {
+    "job_id": "J017",
+    "date": "2027-01-06",
+    "size": 37,
+    "distance_miles": 2.1,
+    "owner_estimate_usd": 547.84,
+    "actual_cost_usd": 507.55,
+    "days_to_payment": 5.0,
+    "paid": false,
+    "channel": "referral"
+   },
+   {
+    "job_id": "J018",
+    "date": "2027-01-07",
+    "size": 74,
+    "distance_miles": 7.2,
+    "owner_estimate_usd": 1110.3,
+    "actual_cost_usd": 1176.27,
+    "days_to_payment": 2.0,
+    "paid": true,
+    "channel": "email"
+   }
+  ],
+  "quotes": [
+   {
+    "channel": "email",
+    "quotes_sent": 40,
+    "quotes_accepted": 15
+   },
+   {
+    "channel": "website",
+    "quotes_sent": 28,
+    "quotes_accepted": 6
+   },
+   {
+    "channel": "phone",
+    "quotes_sent": 18,
+    "quotes_accepted": 13
+   },
+   {
+    "channel": "referral",
+    "quotes_sent": 10,
+    "quotes_accepted": 9
+   },
+   {
+    "channel": "university_portal",
+    "quotes_sent": 22,
+    "quotes_accepted": 10
+   },
+   {
+    "channel": "walk_in",
+    "quotes_sent": 5,
+    "quotes_accepted": 1
+   }
+  ]
+ },
+ "economics": {
+  "horizon_start": "2027-01-11",
+  "horizon_days": 14,
+  "start_weekday": "Mon",
+  "currency": "USD",
+  "industry": "catering",
+  "notes": "Restaurant closed Mondays.",
+  "shared_costs": {
+   "kitchen_open": {
+    "cost": 650,
+    "capacity": 1000,
+    "key_fields": [
+     "start_day"
+    ],
+    "load": "count",
+    "description": "cost of opening/staffing the kitchen on a day (already paid on service days)"
+   },
+   "delivery_route": {
+    "cost": 110,
+    "capacity": 3,
+    "key_fields": [
+     "zone",
+     "start_day"
+    ],
+    "load": "count",
+    "description": "van route covering up to 3 drops in one zone"
+   }
+  },
+  "requirements": {
+   "min_expected_value": 0,
+   "min_prob_profit": 0.7,
+   "min_p05": -1500,
+   "min_margin_pct": 0.05,
+   "risk_weight": 0.2
+  },
+  "forecast": {
+   "source": "synthetic statistical predictions (stand-in for E2)",
+   "weekday_order": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "level_uncertainty_cv": 0.25,
+   "walk_in": {
+    "chef": {
+     "mean_units_per_day": [
+      0.0,
+      0.2,
+      0.2,
+      0.3,
+      0.6,
+      0.7,
+      0.4
+     ],
+     "margin_per_unit_day": 160,
+     "interval_80_units": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "server": {
+     "mean_units_per_day": [
+      0.0,
+      0.5,
+      0.5,
+      0.8,
+      1.5,
+      1.8,
+      1.0
+     ],
+     "margin_per_unit_day": 45,
+     "interval_80_units": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "zone_distance_miles": {
+   "campus": 2.5,
+   "downtown": 3.0,
+   "suburbs": 9.0,
+   "restaurant": 0.0,
+   "east": 8.0,
+   "south": 11.0,
+   "north": 7.0,
+   "west": 12.0
+  },
+  "size_label": "guests",
+  "staffing_per_units": {
+   "chef": [
+    60,
+    1
+   ],
+   "server": [
+    40,
+    0
+   ],
+   "van": [
+    10000,
+    1
+   ]
+  },
+  "import_defaults": {
+   "zone": "downtown",
+   "uses": [
+    "kitchen_open",
+    "delivery_route"
+   ],
+   "cancel_prob": 0.06,
+   "deposit_fraction": 0.3,
+   "risks": [
+    {
+     "name": "late delivery refund",
+     "probability": 0.05,
+     "cost_mean": 1203,
+     "cost_cv": 0.4
+    }
+   ],
+   "cost_per_unit": 18.0,
+   "channel": "email"
+  },
+  "e2": {
+   "ref_estimate": 1200.0,
+   "ref_distance": 4.0,
+   "payment_terms_days": 30,
+   "priors": {
+    "cost": {
+     "coef_mean": [
+      7.090076835776092,
+      1.0,
+      0.0
+     ],
+     "coef_sd": [
+      0.3,
+      0.2,
+      0.15
+     ],
+     "sigma_guess": 0.15
+    },
+    "duration": {
+     "log_shape_mean": 0.3364722366212129,
+     "log_shape_sd": 0.5,
+     "log_scale_mean": 2.995732273553991,
+     "log_scale_sd": 0.6
+    }
+   }
+  },
+  "business_name_e3": "Nittany Table Catering"
+ }
+}

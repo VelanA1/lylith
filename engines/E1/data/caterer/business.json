@@ -1,0 +1,469 @@
+{
+  "business": {
+    "id": "biz_caterer",
+    "name": "Nittany Table Catering",
+    "business_type": "catering",
+    "description": {
+      "status": "known",
+      "value": "Family-run caterer for weddings, university and corporate events",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    "location": {
+      "status": "known",
+      "value": "State College, PA",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    "operating_hours": {
+      "status": "known",
+      "value": "Tue-Sun",
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  },
+  "resources": [
+    {
+      "id": "res_kitchen",
+      "kind": "space",
+      "name": "Commercial kitchen",
+      "capacity": {
+        "status": "known",
+        "value": 250,
+        "unit": "plated meals/day",
+        "source_ids": [
+          "src_001"
+        ],
+        "evidence_quote": "about 250 plated meals a day"
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 2800,
+        "unit": "USD/month",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_cook_maria",
+      "kind": "employee",
+      "name": "Maria (cook)",
+      "skills": [
+        "cooking"
+      ],
+      "capacity": {
+        "status": "assumed",
+        "value": 40,
+        "unit": "hours/week",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 22,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_cook_dev",
+      "kind": "employee",
+      "name": "Dev (cook)",
+      "skills": [
+        "cooking"
+      ],
+      "capacity": {
+        "status": "assumed",
+        "value": 40,
+        "unit": "hours/week",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 22,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_lead_sam",
+      "kind": "employee",
+      "name": "Sam (event lead)",
+      "skills": [
+        "event management"
+      ],
+      "capacity": {
+        "status": "assumed",
+        "value": 40,
+        "unit": "hours/week",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 26,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_servers",
+      "kind": "employee",
+      "name": "Part-time server pool",
+      "skills": [
+        "serving"
+      ],
+      "capacity": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "cost_rate": {
+        "status": "known",
+        "value": 16,
+        "unit": "USD/hour",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "res_van",
+      "kind": "vehicle",
+      "name": "Refrigerated van",
+      "capacity": {
+        "status": "estimated",
+        "value": 2,
+        "unit": "deliveries/day",
+        "confidence": 0.6,
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "cost_rate": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp_rent",
+      "category": "rent",
+      "amount": {
+        "status": "known",
+        "value": 2800,
+        "unit": "USD",
+        "source_ids": [
+          "src_001"
+        ]
+      },
+      "frequency": "monthly",
+      "fixed_or_variable": "fixed",
+      "linked_resource_id": "res_kitchen",
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "exp_produce",
+      "category": "ingredients",
+      "amount": {
+        "status": "known",
+        "value": 1500,
+        "unit": "USD",
+        "source_ids": [
+          "src_002"
+        ],
+        "evidence_quote": "purchase at least $1,500 of produce per month"
+      },
+      "frequency": "monthly",
+      "fixed_or_variable": "variable",
+      "source_ids": [
+        "src_002"
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "id": "com_keystone",
+      "kind": "supplier_agreement",
+      "status": "accepted",
+      "counterparty": "Keystone Produce Co.",
+      "description": "Produce supply for 2026",
+      "start": {
+        "status": "known",
+        "value": "2026-01-01",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "due": {
+        "status": "known",
+        "value": "2026-12-31",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "price": {
+        "status": "missing",
+        "source_ids": []
+      },
+      "quantity": {
+        "status": "known",
+        "value": 1500,
+        "unit": "USD/month minimum",
+        "source_ids": [
+          "src_002"
+        ]
+      },
+      "obligations": [
+        {
+          "status": "known",
+          "value": "Buy at least $1,500 of produce per month",
+          "source_ids": [
+            "src_002"
+          ]
+        },
+        {
+          "status": "known",
+          "value": "Pay within 30 days or pay 2% monthly late fee",
+          "source_ids": [
+            "src_002"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "status": "known",
+          "value": "7% discount on orders over $800 placed 5 days ahead",
+          "source_ids": [
+            "src_002"
+          ]
+        }
+      ],
+      "source_ids": [
+        "src_002"
+      ]
+    },
+    {
+      "id": "com_geosci_lunch",
+      "kind": "customer_request",
+      "status": "requested",
+      "counterparty": "PSU Geosciences dept",
+      "description": "Boxed holiday lunch, 20+ vegetarian, delivered to Deike Building by 11:30",
+      "due": {
+        "status": "known",
+        "value": "2026-12-12T11:30",
+        "source_ids": [
+          "src_003"
+        ]
+      },
+      "price": {
+        "status": "estimated",
+        "value": 15,
+        "unit": "USD/person",
+        "confidence": 0.7,
+        "source_ids": [
+          "src_003"
+        ],
+        "evidence_quote": "Budget is around $15 per person"
+      },
+      "quantity": {
+        "status": "estimated",
+        "value": 120,
+        "unit": "boxed lunches",
+        "confidence": 0.8,
+        "source_ids": [
+          "src_003"
+        ],
+        "evidence_quote": "about 120 people"
+      },
+      "resources_needed": [
+        {
+          "resource_id": "res_van",
+          "amount": {
+            "status": "known",
+            "value": 1,
+            "unit": "delivery",
+            "source_ids": [
+              "src_003"
+            ]
+          }
+        }
+      ],
+      "source_ids": [
+        "src_003"
+      ]
+    },
+    {
+      "id": "com_kelly_wedding",
+      "kind": "customer_request",
+      "status": "rejected",
+      "counterparty": "Kelly R.",
+      "description": "Wedding plated dinner, two entrees; rejected because over 300-guest limit",
+      "due": {
+        "status": "known",
+        "value": "2027-06-20",
+        "source_ids": [
+          "src_004"
+        ]
+      },
+      "price": {
+        "status": "estimated",
+        "value": 60,
+        "unit": "USD/person",
+        "source_ids": [
+          "src_004"
+        ]
+      },
+      "quantity": {
+        "status": "known",
+        "value": 340,
+        "unit": "guests",
+        "source_ids": [
+          "src_004"
+        ]
+      },
+      "source_ids": [
+        "src_004"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "con_max_guests",
+      "kind": "policy",
+      "rule": "No events over 300 guests",
+      "hard": false,
+      "machine_form": {
+        "metric": "guests_per_event",
+        "operator": "<=",
+        "limit": 300,
+        "unit": "guests"
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "con_closed_monday",
+      "kind": "time",
+      "rule": "Closed on Mondays",
+      "hard": true,
+      "source_ids": [
+        "src_001"
+      ]
+    },
+    {
+      "id": "con_delivery_days",
+      "kind": "contractual",
+      "rule": "Produce arrives Tuesday and Friday mornings only",
+      "applies_to": [
+        "com_keystone"
+      ],
+      "hard": true,
+      "source_ids": [
+        "src_002"
+      ]
+    },
+    {
+      "id": "con_kitchen_cap",
+      "kind": "capacity",
+      "rule": "Kitchen makes at most 250 plated meals a day",
+      "applies_to": [
+        "res_kitchen"
+      ],
+      "hard": true,
+      "machine_form": {
+        "metric": "plated_meals_per_day",
+        "operator": "<=",
+        "limit": 250,
+        "unit": "meals"
+      },
+      "source_ids": [
+        "src_001"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_001",
+      "type": "business_description",
+      "title": "Owner's business description",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "caterer/documents/description.txt"
+    },
+    {
+      "id": "src_002",
+      "type": "agreement",
+      "title": "Keystone Produce supply agreement",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "caterer/documents/agreement_supplier.txt"
+    },
+    {
+      "id": "src_003",
+      "type": "email",
+      "title": "Geosciences holiday lunch request",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "caterer/documents/email_request_1.txt"
+    },
+    {
+      "id": "src_004",
+      "type": "email",
+      "title": "Kelly wedding inquiry",
+      "imported_at": "2026-11-15T12:00:00+00:00",
+      "user_consented": true,
+      "raw_text_path": "caterer/documents/email_request_2.txt"
+    }
+  ],
+  "schema_version": "0.1",
+  "missing_information": [
+    {
+      "path": "resources[4].capacity",
+      "reason": "marked missing"
+    },
+    {
+      "path": "resources[5].cost_rate",
+      "reason": "marked missing"
+    },
+    {
+      "path": "commitments[0].price",
+      "reason": "marked missing"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "config": {
+    "seed": 7,
+    "monte_carlo_draws": 4000,
+    "interval": 0.9
+  },
+  "history": {
+    "orders": [
+      {
+        "order_id": "TR0001",
+        "weight_kg": 3.495,
+        "distance_km": 1186.1,
+        "cost_usd": 3.47,
+        "duration_days": 1.435,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0002",
+        "weight_kg": 12.877,
+        "distance_km": 157.1,
+        "cost_usd": 9.81,
+        "duration_days": 4.554,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0003",
+        "weight_kg": 8.964,
+        "distance_km": 315.9,
+        "cost_usd": 20.44,
+        "duration_days": 1.836,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0004",
+        "weight_kg": 11.088,
+        "distance_km": 456.1,
+        "cost_usd": 8.48,
+        "duration_days": 3.226,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0005",
+        "weight_kg": 2.69,
+        "distance_km": 419.7,
+        "cost_usd": 5.45,
+        "duration_days": 2.485,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0006",
+        "weight_kg": 8.074,
+        "distance_km": 98.8,
+        "cost_usd": 30.52,
+        "duration_days": 4.774,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0007",
+        "weight_kg": 3.477,
+        "distance_km": 165.0,
+        "cost_usd": 10.55,
+        "duration_days": 4.337,
+        "delivered": false
+      },
+      {
+        "order_id": "TR0008",
+        "weight_kg": 3.63,
+        "distance_km": 251.5,
+        "cost_usd": 17.59,
+        "duration_days": 2.884,
+        "delivered": false
+      },
+      {
+        "order_id": "TR0009",
+        "weight_kg": 7.128,
+        "distance_km": 139.1,
+        "cost_usd": 6.99,
+        "duration_days": 8.908,
+        "delivered": false
+      },
+      {
+        "order_id": "TR0010",
+        "weight_kg": 9.236,
+        "distance_km": 551.9,
+        "cost_usd": 4.87,
+        "duration_days": 3.093,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0011",
+        "weight_kg": 5.769,
+        "distance_km": 509.3,
+        "cost_usd": 22.48,
+        "duration_days": 1.991,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0012",
+        "weight_kg": 3.221,
+        "distance_km": 51.5,
+        "cost_usd": 3.1,
+        "duration_days": 3.154,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0013",
+        "weight_kg": 2.805,
+        "distance_km": 59.1,
+        "cost_usd": 5.8,
+        "duration_days": 3.072,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0014",
+        "weight_kg": 13.742,
+        "distance_km": 94.7,
+        "cost_usd": 17.78,
+        "duration_days": 4.645,
+        "delivered": false
+      },
+      {
+        "order_id": "TR0015",
+        "weight_kg": 7.578,
+        "distance_km": 333.4,
+        "cost_usd": 8.16,
+        "duration_days": 3.977,
+        "delivered": false
+      },
+      {
+        "order_id": "TR0016",
+        "weight_kg": 8.275,
+        "distance_km": 1869.9,
+        "cost_usd": 33.2,
+        "duration_days": 1.686,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0017",
+        "weight_kg": 23.055,
+        "distance_km": 212.7,
+        "cost_usd": 50.03,
+        "duration_days": 1.512,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0018",
+        "weight_kg": 2.825,
+        "distance_km": 375.9,
+        "cost_usd": 8.83,
+        "duration_days": 2.683,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0019",
+        "weight_kg": 29.996,
+        "distance_km": 115.2,
+        "cost_usd": 26.64,
+        "duration_days": 2.3,
+        "delivered": true
+      },
+      {
+        "order_id": "TR0020",
+        "weight_kg": 45.38,
+        "distance_km": 116.9,
+        "cost_usd": 38.46,
+        "duration_days": 1.237,
+        "delivered": true
+      }
+    ],
+    "responses": [
+      {
+        "segment": "email",
+        "offers": 5,
+        "responses": 0
+      },
+      {
+        "segment": "sms",
+        "offers": 3,
+        "responses": 2
+      },
+      {
+        "segment": "web_banner",
+        "offers": 3,
+        "responses": 1
+      },
+      {
+        "segment": "call_center",
+        "offers": 5,
+        "responses": 0
+      },
+      {
+        "segment": "partner_referral",
+        "offers": 1,
+        "responses": 0
+      },
+      {
+        "segment": "direct_mail",
+        "offers": 3,
+        "responses": 1
+      }
+    ]
+  },
+  "queries": {
+    "orders": [
+      {
+        "query_id": "typical_parcel",
+        "weight_kg": 5.0,
+        "distance_km": 300.0,
+        "promised_days": 7
+      },
+      {
+        "query_id": "heavy_long_haul",
+        "weight_kg": 25.0,
+        "distance_km": 1500.0,
+        "promised_days": 7
+      },
+      {
+        "query_id": "light_local",
+        "weight_kg": 0.8,
+        "distance_km": 40.0,
+        "promised_days": 3
+      }
+    ],
+    "segments": [
+      "email",
+      "sms",
+      "web_banner",
+      "call_center",
+      "partner_referral",
+      "direct_mail",
+      "new_channel"
+    ],
+    "planned_offers": {
+      "email": 500,
+      "direct_mail": 200,
+      "new_channel": 100
+    }
+  }
+}

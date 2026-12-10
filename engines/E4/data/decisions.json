@@ -1,0 +1,332 @@
+[
+  {
+    "id": "launch",
+    "name": "Launch the Aurora smart-thermostat line",
+    "description": "One production run sold at a fixed price. Demand is market size times the share of contacted customers who buy, capped by contract-manufacturer capacity.",
+    "profit_formula": "min(market_size * conversion_rate, capacity_units) * (price - unit_cost) - fixed_cost",
+    "materiality": 10000,
+    "variables": {
+      "price": {
+        "label": "Selling price",
+        "unit": "$/unit",
+        "dist": "fixed",
+        "value": 120,
+        "status": "known"
+      },
+      "unit_cost": {
+        "label": "Landed unit cost",
+        "unit": "$/unit",
+        "dist": "normal",
+        "mean": 70,
+        "sd": 10,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 4,
+        "info": {
+          "request": "Get firm quotes from two suppliers",
+          "cost": 1500,
+          "batch_size": 2
+        }
+      },
+      "market_size": {
+        "label": "Reachable customers",
+        "unit": "customers",
+        "dist": "normal",
+        "mean": 50000,
+        "sd": 8000,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 5000,
+        "info": {
+          "request": "Buy a market-sizing report",
+          "cost": 6000,
+          "batch_size": 1
+        }
+      },
+      "conversion_rate": {
+        "label": "Customer purchase rate",
+        "unit": "",
+        "dist": "beta",
+        "alpha": 3,
+        "beta": 47,
+        "status": "assumption",
+        "info": {
+          "request": "Run a pilot offer to 400 target customers",
+          "cost": 5000,
+          "batch_size": 400
+        }
+      },
+      "capacity_units": {
+        "label": "Manufacturer capacity",
+        "unit": "units",
+        "dist": "normal",
+        "mean": 3200,
+        "sd": 500,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 150,
+        "info": {
+          "request": "Confirm line capacity with the contract manufacturer",
+          "cost": 1000,
+          "batch_size": 1
+        }
+      },
+      "fixed_cost": {
+        "label": "Tooling and launch marketing",
+        "unit": "$",
+        "dist": "normal",
+        "mean": 110000,
+        "sd": 12000,
+        "status": "estimate",
+        "obs_sd": 5000,
+        "info": {
+          "request": "Get tooling and agency quotes",
+          "cost": 2000,
+          "batch_size": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "warehouse",
+    "name": "Build a regional warehouse",
+    "description": "Five years of per-unit freight savings against construction and added staff cost.",
+    "profit_formula": "years * (annual_volume * saving_per_unit - extra_staff_cost) - construction_cost",
+    "materiality": 50000,
+    "variables": {
+      "years": {
+        "label": "Planning horizon",
+        "unit": "years",
+        "dist": "fixed",
+        "value": 5,
+        "status": "known"
+      },
+      "annual_volume": {
+        "label": "Units shipped per year",
+        "unit": "units",
+        "dist": "normal",
+        "mean": 200000,
+        "sd": 10000,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 8000,
+        "info": {
+          "request": "Pull two years of order history for the region",
+          "cost": 3000,
+          "batch_size": 2
+        }
+      },
+      "saving_per_unit": {
+        "label": "Freight saving per unit",
+        "unit": "$/unit",
+        "dist": "normal",
+        "mean": 2.5,
+        "sd": 0.15,
+        "status": "estimate",
+        "obs_sd": 0.2,
+        "info": {
+          "request": "Run a carrier rate study",
+          "cost": 8000,
+          "batch_size": 3
+        }
+      },
+      "extra_staff_cost": {
+        "label": "Added staff cost per year",
+        "unit": "$/year",
+        "dist": "normal",
+        "mean": 60000,
+        "sd": 8000,
+        "status": "estimate",
+        "obs_sd": 4000,
+        "info": {
+          "request": "Get HR salary benchmarks",
+          "cost": 1000,
+          "batch_size": 2
+        }
+      },
+      "construction_cost": {
+        "label": "Construction cost",
+        "unit": "$",
+        "dist": "normal",
+        "mean": 2400000,
+        "sd": 400000,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 50000,
+        "info": {
+          "request": "Commission fixed-price construction bids",
+          "cost": 15000,
+          "batch_size": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "campaign",
+    "name": "Run the holiday email and social campaign",
+    "description": "Orders from a known audience at a known margin, against the agency fee.",
+    "profit_formula": "audience * order_rate * order_value * margin - campaign_cost",
+    "materiality": 5000,
+    "variables": {
+      "audience": {
+        "label": "Opted-in audience",
+        "unit": "contacts",
+        "dist": "fixed",
+        "value": 200000,
+        "status": "known"
+      },
+      "margin": {
+        "label": "Gross margin",
+        "unit": "",
+        "dist": "fixed",
+        "value": 0.35,
+        "status": "known"
+      },
+      "order_rate": {
+        "label": "Order rate per contact",
+        "unit": "",
+        "dist": "beta",
+        "alpha": 60,
+        "beta": 1940,
+        "status": "assumption",
+        "info": {
+          "request": "Send a test blast to 2,000 contacts",
+          "cost": 4000,
+          "batch_size": 2000
+        }
+      },
+      "order_value": {
+        "label": "Average order value",
+        "unit": "$",
+        "dist": "normal",
+        "mean": 55,
+        "sd": 5,
+        "status": "estimate",
+        "obs_sd": 20,
+        "info": {
+          "request": "Analyse last season's basket sizes",
+          "cost": 500,
+          "batch_size": 30
+        }
+      },
+      "campaign_cost": {
+        "label": "Agency fee and ad spend",
+        "unit": "$",
+        "dist": "normal",
+        "mean": 60000,
+        "sd": 3000,
+        "status": "estimate",
+        "obs_sd": 1000,
+        "info": {
+          "request": "Get a signed agency quote",
+          "cost": 500,
+          "batch_size": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "contract",
+    "name": "Bid on the fixed-price IT migration contract",
+    "description": "Fixed contract value. Hours beyond in-house availability are subcontracted at a premium.",
+    "profit_formula": "contract_value - hours_required * labor_rate - overtime_premium * max(hours_required - available_hours, 0)",
+    "materiality": 15000,
+    "variables": {
+      "contract_value": {
+        "label": "Contract value",
+        "unit": "$",
+        "dist": "fixed",
+        "value": 680000,
+        "status": "known"
+      },
+      "overtime_premium": {
+        "label": "Subcontract premium",
+        "unit": "$/hour",
+        "dist": "fixed",
+        "value": 120,
+        "status": "known"
+      },
+      "hours_required": {
+        "label": "Effort required",
+        "unit": "hours",
+        "dist": "normal",
+        "mean": 6000,
+        "sd": 600,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 300,
+        "info": {
+          "request": "Hold a detailed scoping workshop with the client",
+          "cost": 8000,
+          "batch_size": 1
+        }
+      },
+      "labor_rate": {
+        "label": "Loaded labour rate",
+        "unit": "$/hour",
+        "dist": "normal",
+        "mean": 95,
+        "sd": 5,
+        "status": "estimate",
+        "obs_sd": 2,
+        "info": {
+          "request": "Get the finance team's loaded-rate figure",
+          "cost": 500,
+          "batch_size": 1
+        }
+      },
+      "available_hours": {
+        "label": "In-house hours available",
+        "unit": "hours",
+        "dist": "normal",
+        "mean": 5800,
+        "sd": 900,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 100,
+        "info": {
+          "request": "Confirm staff availability with resource managers",
+          "cost": 500,
+          "batch_size": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "lease",
+    "name": "Renew the packaging-equipment lease",
+    "description": "Two years of labour savings against a fixed lease cost. Low stakes, costly information.",
+    "profit_formula": "months * monthly_saving - lease_cost",
+    "materiality": 1000,
+    "variables": {
+      "months": {
+        "label": "Lease term",
+        "unit": "months",
+        "dist": "fixed",
+        "value": 24,
+        "status": "known"
+      },
+      "lease_cost": {
+        "label": "Lease cost",
+        "unit": "$",
+        "dist": "fixed",
+        "value": 22000,
+        "status": "known"
+      },
+      "monthly_saving": {
+        "label": "Labour saving per month",
+        "unit": "$/month",
+        "dist": "normal",
+        "mean": 1000,
+        "sd": 400,
+        "status": "estimate",
+        "obs_sd": 300,
+        "info": {
+          "request": "Run a three-month metering study",
+          "cost": 9000,
+          "batch_size": 3
+        }
+      }
+    }
+  }
+]
