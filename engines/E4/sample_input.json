@@ -1,0 +1,106 @@
+{
+  "decision": {
+    "id": "launch",
+    "name": "Launch the Aurora smart-thermostat line",
+    "description": "One production run sold at a fixed price. Demand is market size times the share of contacted customers who buy, capped by contract-manufacturer capacity.",
+    "profit_formula": "min(market_size * conversion_rate, capacity_units) * (price - unit_cost) - fixed_cost",
+    "materiality": 10000,
+    "variables": {
+      "price": {
+        "label": "Selling price",
+        "unit": "$/unit",
+        "dist": "fixed",
+        "value": 120,
+        "status": "known"
+      },
+      "unit_cost": {
+        "label": "Landed unit cost",
+        "unit": "$/unit",
+        "dist": "normal",
+        "mean": 70,
+        "sd": 10,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 4,
+        "info": {
+          "request": "Get firm quotes from two suppliers",
+          "cost": 1500,
+          "batch_size": 2
+        }
+      },
+      "market_size": {
+        "label": "Reachable customers",
+        "unit": "customers",
+        "dist": "normal",
+        "mean": 50000,
+        "sd": 8000,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 5000,
+        "info": {
+          "request": "Buy a market-sizing report",
+          "cost": 6000,
+          "batch_size": 1
+        }
+      },
+      "conversion_rate": {
+        "label": "Customer purchase rate",
+        "unit": "",
+        "dist": "beta",
+        "alpha": 3,
+        "beta": 47,
+        "status": "assumption",
+        "info": {
+          "request": "Run a pilot offer to 400 target customers",
+          "cost": 5000,
+          "batch_size": 400
+        }
+      },
+      "capacity_units": {
+        "label": "Manufacturer capacity",
+        "unit": "units",
+        "dist": "normal",
+        "mean": 3200,
+        "sd": 500,
+        "status": "estimate",
+        "min": 0,
+        "obs_sd": 150,
+        "info": {
+          "request": "Confirm line capacity with the contract manufacturer",
+          "cost": 1000,
+          "batch_size": 1
+        }
+      },
+      "fixed_cost": {
+        "label": "Tooling and launch marketing",
+        "unit": "$",
+        "dist": "normal",
+        "mean": 110000,
+        "sd": 12000,
+        "status": "estimate",
+        "obs_sd": 5000,
+        "info": {
+          "request": "Get tooling and agency quotes",
+          "cost": 2000,
+          "batch_size": 2
+        }
+      }
+    }
+  },
+  "new_observations": [
+    {
+      "variable": "unit_cost",
+      "values": [
+        70.8275,
+        74.9623
+      ],
+      "source": "Get firm quotes from two suppliers"
+    },
+    {
+      "variable": "conversion_rate",
+      "successes": 14,
+      "trials": 400,
+      "source": "Run a pilot offer to 400 target customers"
+    }
+  ]
+}

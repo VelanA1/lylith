@@ -1,0 +1,5 @@
+Valley Precision Machining is a 9-person job shop in Lewistown, PA making
+small-batch aluminum and steel parts. Equipment: two 3-axis CNC mills (each ~18 spindle
+hours/day on two shifts), one CNC lathe (~16 hours/day), one manual mill. Machinists earn
+$27/hour. Shop overhead (building, power, insurance) is about $14,000 a month.
+Typical setup is 3 hours per job, so we usually turn down orders under 25 parts.

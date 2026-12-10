@@ -1,0 +1,2248 @@
+{
+ "schema_version": "0.1",
+ "business": {
+  "id": "biz_ridgeline",
+  "name": "Ridgeline Equipment Rental",
+  "business_type": "equipment_rental",
+  "description": {
+   "status": "known",
+   "value": "Heavy-equipment rental for contractors and homeowners",
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  "location": {
+   "status": "known",
+   "value": "State College, PA",
+   "source_ids": [
+    "src_001"
+   ]
+  },
+  "operating_hours": {
+   "status": "known",
+   "value": "Mon-Sat",
+   "source_ids": [
+    "src_001"
+   ]
+  }
+ },
+ "resources": [
+  {
+   "id": "res_excavator",
+   "kind": "equipment",
+   "name": "Excavators",
+   "capacity": {
+    "status": "known",
+    "value": 3,
+    "unit": "machines",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "cost_rate": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "excavator"
+   }
+  },
+  {
+   "id": "res_skid_steer",
+   "kind": "equipment",
+   "name": "Skid steers",
+   "capacity": {
+    "status": "known",
+    "value": 4,
+    "unit": "machines",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "cost_rate": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "skid_steer"
+   }
+  },
+  {
+   "id": "res_boom_lift",
+   "kind": "equipment",
+   "name": "Boom lifts",
+   "capacity": {
+    "status": "known",
+    "value": 3,
+    "unit": "machines",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "cost_rate": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "boom_lift"
+   }
+  },
+  {
+   "id": "res_trencher",
+   "kind": "equipment",
+   "name": "Trenchers",
+   "capacity": {
+    "status": "known",
+    "value": 2,
+    "unit": "machines",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "cost_rate": {
+    "status": "missing",
+    "source_ids": []
+   },
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "key": "trencher"
+   }
+  }
+ ],
+ "expenses": [
+  {
+   "id": "exp_delivery",
+   "category": "delivery trip",
+   "frequency": "one_time",
+   "amount": {
+    "status": "estimated",
+    "value": 260,
+    "unit": "USD/trip",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "fixed_or_variable": "variable",
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "shared_cost": "delivery"
+   }
+  },
+  {
+   "id": "exp_pickup",
+   "category": "pickup trip",
+   "frequency": "one_time",
+   "amount": {
+    "status": "estimated",
+    "value": 180,
+    "unit": "USD/trip",
+    "source_ids": [
+     "src_001"
+    ]
+   },
+   "fixed_or_variable": "variable",
+   "source_ids": [
+    "src_001"
+   ],
+   "operations": {
+    "shared_cost": "pickup"
+   }
+  }
+ ],
+ "constraints": [
+  {
+   "id": "con_trip_cap",
+   "kind": "capacity",
+   "rule": "One trailer trip carries at most 3 machines",
+   "hard": true,
+   "machine_form": {
+    "metric": "machines_per_trip",
+    "operator": "<=",
+    "limit": 3,
+    "unit": "machines"
+   },
+   "source_ids": [
+    "src_001"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_001",
+   "type": "business_description",
+   "title": "Owner's business description",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true,
+   "raw_text_path": "documents/ridgeline_description.txt"
+  },
+  {
+   "id": "src_sched",
+   "type": "schedule",
+   "title": "Rental calendar export",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true
+  },
+  {
+   "id": "src_hist",
+   "type": "historical_record",
+   "title": "Past rental invoices and quote log, 2026",
+   "imported_at": "2027-01-11T08:00:00+00:00",
+   "user_consented": true
+  }
+ ],
+ "commitments": [
+  {
+   "id": "com_e1",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "Booked customer 1",
+   "description": "Booked customer 1",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 700,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 4,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "excavator": 1
+    },
+    "start_day": 2,
+    "end_day": 6,
+    "zone": "east",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "e3_id": "E1"
+   }
+  },
+  {
+   "id": "com_e2",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "Booked customer 2",
+   "description": "Booked customer 2",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-24",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 700,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 4,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 10,
+    "end_day": 14,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "e3_id": "E2"
+   }
+  },
+  {
+   "id": "com_e3",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "Booked customer 3",
+   "description": "Booked customer 3",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 525,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 3,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "skid_steer": 1
+    },
+    "start_day": 2,
+    "end_day": 5,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "e3_id": "E3"
+   }
+  },
+  {
+   "id": "com_e4",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "Booked customer 4",
+   "description": "Booked customer 4",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-12",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-14",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 525,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 3,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 1,
+    "end_day": 4,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "e3_id": "E4"
+   }
+  },
+  {
+   "id": "com_e5",
+   "kind": "customer_order",
+   "status": "accepted",
+   "counterparty": "Booked customer 5",
+   "description": "Booked customer 5",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-27",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-30",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 700,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "quantity": {
+    "status": "known",
+    "value": 4,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 16,
+    "end_day": 20,
+    "zone": "west",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "e3_id": "E5"
+   }
+  },
+  {
+   "id": "com_r01",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "dispatch@keystonebuilders.example.com",
+   "description": "Keystone Builders: excavators + skid steer",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-25",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-27",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 3581.0,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 749.58,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "skid_steer": 1,
+     "excavator": 2
+    },
+    "start_day": 14,
+    "end_day": 17,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.05,
+    "deposit_fraction": 0.25,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.036,
+      "cost_mean": 2600,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.063
+    },
+    "e3_id": "R01",
+    "channel": "contractor_account",
+    "distance_miles": 3.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 9,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r02",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "ops@baldeaglelandscape.example.com",
+   "description": "Bald Eagle Landscaping: trencher + boom lift",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-23",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 2217.78,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 469.2,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1,
+     "boom_lift": 1
+    },
+    "start_day": 8,
+    "end_day": 13,
+    "zone": "east",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.05,
+    "deposit_fraction": 0.25,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.034,
+      "cost_mean": 1500,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2,
+      -1,
+      2
+     ],
+     "discount_per_day": 0.035
+    },
+    "e3_id": "R02",
+    "channel": "contractor_account",
+    "distance_miles": 8.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 10,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r03",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "fleet@centreutilities.example.com",
+   "description": "Centre Utilities: trench line",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-19",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 5333.95,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 1100.11,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 2,
+     "excavator": 2
+    },
+    "start_day": 5,
+    "end_day": 9,
+    "zone": "south",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.05,
+    "deposit_fraction": 0.25,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.047,
+      "cost_mean": 2600,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "R03",
+    "channel": "contractor_account",
+    "distance_miles": 11.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 16,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r04",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "jobs@northsidefence.example.com",
+   "description": "Northside Fence: trencher",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-20",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-22",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 562.23,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 136.2,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 9,
+    "end_day": 12,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.05,
+    "deposit_fraction": 0.25,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.03,
+      "cost_mean": 1100,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.058
+    },
+    "e3_id": "R04",
+    "channel": "contractor_account",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 3,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r05",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "j.miller@example.net",
+   "description": "Homeowner: drainage trench",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-14",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-15",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 420.25,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 110.64,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 3,
+    "end_day": 5,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.03,
+      "cost_mean": 1100,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2
+     ],
+     "discount_per_day": 0.042
+    },
+    "e3_id": "R05",
+    "channel": "website",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r06",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "s.ortiz@example.net",
+   "description": "Homeowner: patio prep",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-18",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-18",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 279.73,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 85.35,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "skid_steer": 1
+    },
+    "start_day": 7,
+    "end_day": 8,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.026,
+      "cost_mean": 1300,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.06
+    },
+    "e3_id": "R06",
+    "channel": "phone",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 1,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r07",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "k.nguyen@example.net",
+   "description": "Homeowner: sprinkler line",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-25",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-26",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 419.78,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 110.56,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 14,
+    "end_day": 16,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.042,
+      "cost_mean": 1100,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2,
+      -1,
+      1
+     ],
+     "discount_per_day": 0.042
+    },
+    "e3_id": "R07",
+    "channel": "website",
+    "distance_miles": 3.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: a small job alone cannot pay for a delivery and a pickup trip."
+  },
+  {
+   "id": "com_r08",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "d.patel@example.net",
+   "description": "Homeowner: driveway grading",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-25",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-26",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 518.58,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 128.35,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "skid_steer": 1
+    },
+    "start_day": 14,
+    "end_day": 16,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.049,
+      "cost_mean": 1300,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [],
+     "discount_per_day": 0.0
+    },
+    "e3_id": "R08",
+    "channel": "phone",
+    "distance_miles": 3.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: a small job alone cannot pay for a delivery and a pickup trip."
+  },
+  {
+   "id": "com_r09",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "office@brightcoatpainting.example.com",
+   "description": "Painter: boom lift",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-20",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-21",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 598.29,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 142.69,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 9,
+    "end_day": 11,
+    "zone": "south",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.027,
+      "cost_mean": 1500,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2,
+      1
+     ],
+     "discount_per_day": 0.046
+    },
+    "e3_id": "R09",
+    "channel": "website",
+    "distance_miles": 11.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r10",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "r.brown@example.net",
+   "description": "Homeowner: cable trench",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-16",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 230.83,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 76.55,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 5,
+    "end_day": 6,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.039,
+      "cost_mean": 1100,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      1,
+      2
+     ],
+     "discount_per_day": 0.036
+    },
+    "e3_id": "R10",
+    "channel": "phone",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 1,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r11",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "install@valleysigns.example.com",
+   "description": "Sign shop: boom lift",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 325.26,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 93.55,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 2,
+    "end_day": 3,
+    "zone": "north",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.024,
+      "cost_mean": 1500,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2,
+      -1,
+      2
+     ],
+     "discount_per_day": 0.07
+    },
+    "e3_id": "R11",
+    "channel": "website",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 1,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r12",
+   "kind": "customer_request",
+   "status": "rejected",
+   "counterparty": "crew@guttergurus.example.com",
+   "description": "Gutter crew: boom lift",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-27",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-28",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 648.33,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 151.7,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 16,
+    "end_day": 18,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.022,
+      "cost_mean": 1500,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2
+     ],
+     "discount_per_day": 0.05
+    },
+    "e3_id": "R12",
+    "channel": "phone",
+    "distance_miles": 3.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "rejection_reason": "Declined by owner: a small job alone cannot pay for a delivery and a pickup trip."
+  },
+  {
+   "id": "com_r13",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "m.lee@example.net",
+   "description": "Homeowner: yard cleanup",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-26",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-26",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 251.49,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 80.27,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "skid_steer": 1
+    },
+    "start_day": 15,
+    "end_day": 16,
+    "zone": "downtown",
+    "uses": [
+     "delivery",
+     "pickup"
+    ],
+    "cancel_prob": 0.1,
+    "deposit_fraction": 0.15,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.039,
+      "cost_mean": 1300,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -1
+     ],
+     "discount_per_day": 0.043
+    },
+    "e3_id": "R13",
+    "channel": "website",
+    "distance_miles": 3.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 1,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r14",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "walkup1@example.net",
+   "description": "Walk-up account: boom lift",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-13",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-14",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 568.37,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 137.31,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "boom_lift": 1
+    },
+    "start_day": 2,
+    "end_day": 4,
+    "zone": "north",
+    "uses": [],
+    "cancel_prob": 0.08,
+    "deposit_fraction": 0.2,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.023,
+      "cost_mean": 1500,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2
+     ],
+     "discount_per_day": 0.035
+    },
+    "e3_id": "R14",
+    "channel": "walk_in",
+    "distance_miles": 7.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  },
+  {
+   "id": "com_r15",
+   "kind": "customer_request",
+   "status": "requested",
+   "counterparty": "walkup2@example.net",
+   "description": "Walk-up account: trencher",
+   "source_ids": [
+    "src_sched"
+   ],
+   "start": {
+    "status": "known",
+    "value": "2027-01-27",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "due": {
+    "status": "known",
+    "value": "2027-01-28",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "price": {
+    "status": "known",
+    "value": 455.88,
+    "unit": "USD total",
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "owner_cost_estimate": {
+    "status": "estimated",
+    "value": 117.06,
+    "unit": "USD",
+    "confidence": 0.6,
+    "source_ids": [
+     "src_sched"
+    ]
+   },
+   "operations": {
+    "items": {
+     "trencher": 1
+    },
+    "start_day": 16,
+    "end_day": 18,
+    "zone": "west",
+    "uses": [],
+    "cancel_prob": 0.08,
+    "deposit_fraction": 0.2,
+    "risks": [
+     {
+      "name": "equipment damage",
+      "probability": 0.034,
+      "cost_mean": 1100,
+      "cost_cv": 0.6
+     }
+    ],
+    "flexibility": {
+     "shifts": [
+      -2,
+      -1,
+      1
+     ],
+     "discount_per_day": 0.036
+    },
+    "e3_id": "R15",
+    "channel": "walk_in",
+    "distance_miles": 12.0
+   },
+   "quantity": {
+    "status": "known",
+    "value": 2,
+    "unit": "equipment-days",
+    "source_ids": [
+     "src_sched"
+    ]
+   }
+  }
+ ],
+ "history": {
+  "source_id": "src_hist",
+  "jobs": [
+   {
+    "job_id": "J001",
+    "date": "2026-02-15",
+    "size": 3,
+    "distance_miles": 14.1,
+    "owner_estimate_usd": 131.47,
+    "actual_cost_usd": 102.99,
+    "days_to_payment": 28.2,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J002",
+    "date": "2026-03-15",
+    "size": 4,
+    "distance_miles": 5.0,
+    "owner_estimate_usd": 190.07,
+    "actual_cost_usd": 228.62,
+    "days_to_payment": 10.8,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J003",
+    "date": "2026-04-11",
+    "size": 4,
+    "distance_miles": 7.7,
+    "owner_estimate_usd": 212.2,
+    "actual_cost_usd": 224.86,
+    "days_to_payment": 21.8,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J004",
+    "date": "2026-05-06",
+    "size": 3,
+    "distance_miles": 12.2,
+    "owner_estimate_usd": 163.4,
+    "actual_cost_usd": 159.57,
+    "days_to_payment": 3.8,
+    "paid": true,
+    "channel": "contractor_account"
+   },
+   {
+    "job_id": "J005",
+    "date": "2026-05-30",
+    "size": 2,
+    "distance_miles": 4.6,
+    "owner_estimate_usd": 89.05,
+    "actual_cost_usd": 103.41,
+    "days_to_payment": 6.7,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J006",
+    "date": "2026-06-22",
+    "size": 2,
+    "distance_miles": 7.2,
+    "owner_estimate_usd": 82.62,
+    "actual_cost_usd": 65.82,
+    "days_to_payment": 29.7,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J007",
+    "date": "2026-07-13",
+    "size": 10,
+    "distance_miles": 8.1,
+    "owner_estimate_usd": 486.25,
+    "actual_cost_usd": 692.38,
+    "days_to_payment": 50.9,
+    "paid": true,
+    "channel": "contractor_account"
+   },
+   {
+    "job_id": "J008",
+    "date": "2026-08-03",
+    "size": 1,
+    "distance_miles": 6.0,
+    "owner_estimate_usd": 68.54,
+    "actual_cost_usd": 61.21,
+    "days_to_payment": 8.0,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J009",
+    "date": "2026-08-22",
+    "size": 3,
+    "distance_miles": 6.9,
+    "owner_estimate_usd": 150.51,
+    "actual_cost_usd": 134.7,
+    "days_to_payment": 12.0,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J010",
+    "date": "2026-09-09",
+    "size": 4,
+    "distance_miles": 12.0,
+    "owner_estimate_usd": 183.86,
+    "actual_cost_usd": 199.44,
+    "days_to_payment": 12.7,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J011",
+    "date": "2026-09-25",
+    "size": 2,
+    "distance_miles": 2.0,
+    "owner_estimate_usd": 95.96,
+    "actual_cost_usd": 65.08,
+    "days_to_payment": 7.3,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J012",
+    "date": "2026-10-11",
+    "size": 6,
+    "distance_miles": 14.2,
+    "owner_estimate_usd": 296.3,
+    "actual_cost_usd": 366.63,
+    "days_to_payment": 18.5,
+    "paid": true,
+    "channel": "contractor_account"
+   },
+   {
+    "job_id": "J013",
+    "date": "2026-10-25",
+    "size": 9,
+    "distance_miles": 3.9,
+    "owner_estimate_usd": 433.96,
+    "actual_cost_usd": 448.19,
+    "days_to_payment": 22.1,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J014",
+    "date": "2026-11-07",
+    "size": 2,
+    "distance_miles": 3.2,
+    "owner_estimate_usd": 119.16,
+    "actual_cost_usd": 97.7,
+    "days_to_payment": 2.9,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J015",
+    "date": "2026-11-19",
+    "size": 2,
+    "distance_miles": 7.0,
+    "owner_estimate_usd": 99.37,
+    "actual_cost_usd": 101.18,
+    "days_to_payment": 7.3,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J016",
+    "date": "2026-11-29",
+    "size": 3,
+    "distance_miles": 17.5,
+    "owner_estimate_usd": 135.79,
+    "actual_cost_usd": 130.12,
+    "days_to_payment": 26.3,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J017",
+    "date": "2026-12-08",
+    "size": 4,
+    "distance_miles": 4.3,
+    "owner_estimate_usd": 206.45,
+    "actual_cost_usd": 194.61,
+    "days_to_payment": 15.4,
+    "paid": true,
+    "channel": "walk_in"
+   },
+   {
+    "job_id": "J018",
+    "date": "2026-12-16",
+    "size": 2,
+    "distance_miles": 13.0,
+    "owner_estimate_usd": 114.24,
+    "actual_cost_usd": 107.25,
+    "days_to_payment": 2.3,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J019",
+    "date": "2026-12-23",
+    "size": 2,
+    "distance_miles": 5.6,
+    "owner_estimate_usd": 115.26,
+    "actual_cost_usd": 86.04,
+    "days_to_payment": 2.6,
+    "paid": true,
+    "channel": "website"
+   },
+   {
+    "job_id": "J020",
+    "date": "2026-12-29",
+    "size": 4,
+    "distance_miles": 4.9,
+    "owner_estimate_usd": 195.65,
+    "actual_cost_usd": 203.76,
+    "days_to_payment": 6.2,
+    "paid": true,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J021",
+    "date": "2027-01-02",
+    "size": 7,
+    "distance_miles": 9.6,
+    "owner_estimate_usd": 357.34,
+    "actual_cost_usd": 332.29,
+    "days_to_payment": 9.0,
+    "paid": false,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J022",
+    "date": "2027-01-05",
+    "size": 1,
+    "distance_miles": 7.8,
+    "owner_estimate_usd": 67.08,
+    "actual_cost_usd": 74.55,
+    "days_to_payment": 6.0,
+    "paid": false,
+    "channel": "contractor_account"
+   },
+   {
+    "job_id": "J023",
+    "date": "2027-01-07",
+    "size": 7,
+    "distance_miles": 3.3,
+    "owner_estimate_usd": 361.89,
+    "actual_cost_usd": 376.97,
+    "days_to_payment": 4.0,
+    "paid": false,
+    "channel": "phone"
+   },
+   {
+    "job_id": "J024",
+    "date": "2027-01-07",
+    "size": 2,
+    "distance_miles": 7.2,
+    "owner_estimate_usd": 77.13,
+    "actual_cost_usd": 64.02,
+    "days_to_payment": 4.0,
+    "paid": false,
+    "channel": "phone"
+   }
+  ],
+  "quotes": [
+   {
+    "channel": "phone",
+    "quotes_sent": 45,
+    "quotes_accepted": 21
+   },
+   {
+    "channel": "website",
+    "quotes_sent": 30,
+    "quotes_accepted": 10
+   },
+   {
+    "channel": "contractor_account",
+    "quotes_sent": 24,
+    "quotes_accepted": 21
+   },
+   {
+    "channel": "walk_in",
+    "quotes_sent": 6,
+    "quotes_accepted": 3
+   }
+  ]
+ },
+ "economics": {
+  "horizon_start": "2027-01-11",
+  "horizon_days": 21,
+  "start_weekday": "Mon",
+  "currency": "USD",
+  "industry": "equipment_rental",
+  "notes": "Day 0 is today (a Monday). end_day is exclusive.",
+  "shared_costs": {
+   "delivery": {
+    "cost": 260,
+    "capacity": 3,
+    "key_fields": [
+     "zone",
+     "start_day"
+    ],
+    "load": "units",
+    "description": "flatbed trip delivering up to 3 machines to one zone on one day"
+   },
+   "pickup": {
+    "cost": 180,
+    "capacity": 3,
+    "key_fields": [
+     "zone",
+     "end_day"
+    ],
+    "load": "units",
+    "description": "flatbed trip collecting up to 3 machines from one zone on one day"
+   }
+  },
+  "requirements": {
+   "min_expected_value": 0,
+   "min_prob_profit": 0.65,
+   "min_p05": -2500,
+   "min_margin_pct": 0.05,
+   "risk_weight": 0.2
+  },
+  "forecast": {
+   "source": "synthetic statistical predictions (stand-in for E2)",
+   "weekday_order": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "level_uncertainty_cv": 0.2,
+   "walk_in": {
+    "excavator": {
+     "mean_units_per_day": [
+      0.77,
+      0.82,
+      0.86,
+      0.96,
+      1.3,
+      1.39,
+      0.48
+     ],
+     "margin_per_unit_day": 322,
+     "interval_80_units": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "skid_steer": {
+     "mean_units_per_day": [
+      0.96,
+      1.02,
+      1.08,
+      1.2,
+      1.62,
+      1.74,
+      0.6
+     ],
+     "margin_per_unit_day": 161,
+     "interval_80_units": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "boom_lift": {
+     "mean_units_per_day": [
+      0.72,
+      0.76,
+      0.81,
+      0.9,
+      1.22,
+      1.3,
+      0.45
+     ],
+     "margin_per_unit_day": 186,
+     "interval_80_units": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "trencher": {
+     "mean_units_per_day": [
+      0.45,
+      0.48,
+      0.5,
+      0.56,
+      0.76,
+      0.81,
+      0.28
+     ],
+     "margin_per_unit_day": 136,
+     "interval_80_units": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "zone_distance_miles": {
+   "campus": 2.5,
+   "downtown": 3.0,
+   "suburbs": 9.0,
+   "restaurant": 0.0,
+   "east": 8.0,
+   "south": 11.0,
+   "north": 7.0,
+   "west": 12.0
+  },
+  "size_label": "equipment-days",
+  "staffing_per_units": {},
+  "import_defaults": {
+   "zone": "downtown",
+   "uses": [
+    "delivery",
+    "pickup"
+   ],
+   "cancel_prob": 0.1,
+   "deposit_fraction": 0.15,
+   "risks": [
+    {
+     "name": "equipment damage",
+     "probability": 0.036,
+     "cost_mean": 2600,
+     "cost_cv": 0.6
+    }
+   ],
+   "cost_per_unit": 80.0,
+   "channel": "phone"
+  },
+  "e2": {
+   "ref_estimate": 150.0,
+   "ref_distance": 7.0,
+   "payment_terms_days": 30,
+   "priors": {
+    "cost": {
+     "coef_mean": [
+      5.0106352940962555,
+      1.0,
+      0.0
+     ],
+     "coef_sd": [
+      0.3,
+      0.2,
+      0.15
+     ],
+     "sigma_guess": 0.15
+    },
+    "duration": {
+     "log_shape_mean": 0.3364722366212129,
+     "log_shape_sd": 0.5,
+     "log_scale_mean": 2.995732273553991,
+     "log_scale_sd": 0.6
+    }
+   }
+  },
+  "business_name_e3": "Ridgeline Equipment Rental"
+ }
+}

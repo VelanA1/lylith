@@ -1,0 +1,96 @@
+{
+  "method": "rules",
+  "extraction": {
+    "commitments": [
+      {
+        "kind": "customer_request",
+        "counterparty": "amy.chen@example.org",
+        "description": "Retirement party catering?",
+        "start": {
+          "value": null,
+          "unit": null,
+          "status": "missing",
+          "confidence": 0.0,
+          "evidence_quote": null
+        },
+        "due": {
+          "value": "2027-01-16",
+          "unit": null,
+          "status": "known",
+          "confidence": 0.9,
+          "evidence_quote": "Hello! Our office is throwing a retirement party for our director on Saturday, January 16, 2027"
+        },
+        "price": {
+          "value": 2500.0,
+          "unit": "USD total",
+          "status": "estimated",
+          "confidence": 0.6,
+          "evidence_quote": "Our budget is $2,500 total"
+        },
+        "quantity": {
+          "value": 85,
+          "unit": "guests",
+          "status": "estimated",
+          "confidence": 0.6,
+          "evidence_quote": "We're thinking roughly 85 guests, buffet style,"
+        },
+        "obligations": [],
+        "rights": []
+      }
+    ],
+    "resources": [],
+    "expenses": [],
+    "constraints": [],
+    "missing_questions": [
+      "Confirm the price: 'Our budget is $2,500 total'",
+      "Confirm the quantity: 'We're thinking roughly 85 guests, buffet style,'"
+    ],
+    "method": "rules"
+  },
+  "model_items": {
+    "commitments": [
+      {
+        "id": "com_demo_1",
+        "kind": "customer_request",
+        "status": "requested",
+        "counterparty": "amy.chen@example.org",
+        "description": "Retirement party catering?",
+        "source_ids": [
+          "src_005"
+        ],
+        "due": {
+          "status": "known",
+          "value": "2027-01-16",
+          "confidence": 0.9,
+          "source_ids": [
+            "src_005"
+          ],
+          "evidence_quote": "Hello! Our office is throwing a retirement party for our director on Saturday, January 16, 2027"
+        },
+        "price": {
+          "status": "estimated",
+          "value": 2500.0,
+          "unit": "USD total",
+          "confidence": 0.6,
+          "source_ids": [
+            "src_005"
+          ],
+          "evidence_quote": "Our budget is $2,500 total"
+        },
+        "quantity": {
+          "status": "estimated",
+          "value": 85,
+          "unit": "guests",
+          "confidence": 0.6,
+          "source_ids": [
+            "src_005"
+          ],
+          "evidence_quote": "We're thinking roughly 85 guests, buffet style,"
+        }
+      }
+    ],
+    "resources": [],
+    "expenses": [],
+    "constraints": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "launch": {
+    "price": 120,
+    "unit_cost": 74,
+    "market_size": 48000,
+    "conversion_rate": 0.035,
+    "capacity_units": 3100,
+    "fixed_cost": 125000
+  },
+  "warehouse": {
+    "years": 5,
+    "annual_volume": 205000,
+    "saving_per_unit": 2.45,
+    "extra_staff_cost": 62000,
+    "construction_cost": 1900000
+  },
+  "campaign": {
+    "audience": 200000,
+    "margin": 0.35,
+    "order_rate": 0.031,
+    "order_value": 57,
+    "campaign_cost": 61000
+  },
+  "contract": {
+    "contract_value": 680000,
+    "overtime_premium": 120,
+    "hours_required": 5900,
+    "labor_rate": 96,
+    "available_hours": 7000
+  },
+  "lease": {
+    "months": 24,
+    "lease_cost": 22000,
+    "monthly_saving": 1150
+  }
+}

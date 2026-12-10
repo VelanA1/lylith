@@ -1,0 +1,11 @@
+# Tested together on Python 3.11 (Windows 11), December 2026.
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+ortools==9.15.6755
+jsonschema==4.26.0
+pytest==9.2.0
+# optional: AI document reading (E1). Without credentials Lylith uses its offline reader.
+anthropic==2.19.0

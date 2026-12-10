@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lylith/e1/business_schema.json",
+  "title": "Lylith Business Representation (E1) - DRAFT v0.1",
+  "$comment": "First draft. Items marked GUESS are design choices not stated in E1 or the Lylith spec; confirm or change them.",
+  "type": "object",
+  "required": ["business", "resources", "commitments", "constraints", "sources"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+
+    "business": {
+      "description": "Who the business is. Same structure for a caterer, contractor or manufacturer.",
+      "type": "object",
+      "required": ["id", "name", "business_type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "business_type": {
+          "type": "string",
+          "$comment": "GUESS: free text plus a few suggested values, so new business types need no schema change.",
+          "examples": ["catering", "general_contractor", "small_manufacturer", "nonprofit"]
+        },
+        "description": { "$ref": "#/$defs/fact" },
+        "location": { "$ref": "#/$defs/fact" },
+        "operating_hours": { "$ref": "#/$defs/fact" }
+      }
+    },
+
+    "resources": {
+      "description": "Anything the business uses to deliver work: people, equipment, materials, space, vehicles.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource" }
+    },
+
+    "expenses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/expense" }
+    },
+
+    "commitments": {
+      "description": "Promises the business has made or been asked to make: orders, contracts, bookings, and incoming customer requests.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/commitment" }
+    },
+
+    "constraints": {
+      "description": "Rules that limit what is possible (capacity, legal, contractual, policy).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/constraint" }
+    },
+
+    "sources": {
+      "description": "Every piece of data the user imported. Data Governance: deleting a source deletes every fact that came only from it.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+
+    "missing_information": {
+      "description": "Generated list of facts that are missing but needed. Lets E4 decide what to ask for.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "reason"],
+        "properties": {
+          "path": { "type": "string", "description": "Where the gap is, e.g. resources[2].capacity" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "fact": {
+      "description": "Every value is wrapped so the system knows if it is known, estimated, assumed or missing, and where it came from.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "value": {},
+        "unit": { "type": "string" },
+        "status": {
+          "enum": ["known", "estimated", "assumed", "missing"],
+          "$comment": "Taken from the Lylith spec section 8: facts, statistical estimates, assumptions, unknowns."
+        },
+        "confidence": {
+          "type": "number", "minimum": 0, "maximum": 1,
+          "$comment": "GUESS: a 0-1 score from the AI extractor; may be dropped if it proves unreliable."
+        },
+        "source_ids": { "type": "array", "items": { "type": "string" } },
+        "evidence_quote": { "type": "string", "description": "Exact text the value was taken from." }
+      }
+    },
+
+    "resource": {
+      "type": "object",
+      "required": ["id", "kind", "name"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["employee", "equipment", "material", "space", "vehicle", "other"] },
+        "name": { "type": "string" },
+        "capacity": { "$ref": "#/$defs/fact", "description": "e.g. 200 meals/day, 40 hours/week" },
+        "cost_rate": { "$ref": "#/$defs/fact", "description": "e.g. $25/hour" },
+        "skills": { "type": "array", "items": { "type": "string" }, "description": "For employees." },
+        "availability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": { "type": "string", "format": "date-time" },
+              "end": { "type": "string", "format": "date-time" },
+              "available": { "type": "boolean" }
+            }
+          }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "expense": {
+      "type": "object",
+      "required": ["id", "category", "amount"],
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "examples": ["rent", "payroll", "ingredients", "fuel"] },
+        "amount": { "$ref": "#/$defs/fact" },
+        "frequency": { "enum": ["one_time", "daily", "weekly", "monthly", "yearly"] },
+        "fixed_or_variable": { "enum": ["fixed", "variable"] },
+        "linked_resource_id": { "type": "string" },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "commitment": {
+      "type": "object",
+      "required": ["id", "kind", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": {
+          "enum": ["customer_order", "customer_request", "supplier_agreement", "lease", "service_contract", "other"]
+        },
+        "status": {
+          "enum": ["requested", "accepted", "rejected", "in_progress", "completed", "cancelled"],
+          "$comment": "Keeping rejected requests matters: the spec's example finds profit in combining them."
+        },
+        "counterparty": { "type": "string" },
+        "description": { "type": "string" },
+        "start": { "$ref": "#/$defs/fact" },
+        "due": { "$ref": "#/$defs/fact" },
+        "price": { "$ref": "#/$defs/fact" },
+        "quantity": { "$ref": "#/$defs/fact" },
+        "resources_needed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource_id": { "type": "string" },
+              "amount": { "$ref": "#/$defs/fact" }
+            }
+          }
+        },
+        "obligations": {
+          "description": "What the business must do (C20 Rights & Obligation Modeling).",
+          "type": "array", "items": { "$ref": "#/$defs/fact" }
+        },
+        "rights": {
+          "description": "What the business is entitled to, e.g. supplier discounts, late-payment fees.",
+          "type": "array", "items": { "$ref": "#/$defs/fact" }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "constraint": {
+      "type": "object",
+      "required": ["id", "kind", "rule"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["capacity", "time", "legal", "contractual", "policy", "budget"] },
+        "rule": { "type": "string", "description": "Plain-language rule, e.g. 'Van can do at most 2 deliveries per day'." },
+        "applies_to": { "type": "array", "items": { "type": "string" }, "description": "Resource or commitment ids." },
+        "hard": { "type": "boolean", "description": "true = can never be broken; false = can be broken at a cost." },
+        "machine_form": {
+          "type": "object",
+          "$comment": "GUESS: simple {metric, operator, limit} so E3 can check feasibility without parsing text.",
+          "properties": {
+            "metric": { "type": "string" },
+            "operator": { "enum": ["<=", ">=", "==", "<", ">"] },
+            "limit": { "type": "number" },
+            "unit": { "type": "string" }
+          }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "source": {
+      "type": "object",
+      "required": ["id", "type", "imported_at"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "enum": ["email", "agreement", "business_description", "historical_record", "schedule", "manual_entry"] },
+        "title": { "type": "string" },
+        "imported_at": { "type": "string", "format": "date-time" },
+        "user_consented": { "type": "boolean", "default": true },
+        "raw_text_path": { "type": "string", "description": "File under data/ holding the original text." }
+      }
+    }
+  }
+}

@@ -1,0 +1,830 @@
+{
+  "business": {
+    "name": "Ridgeline Equipment Rental (fictional)",
+    "industry": "equipment_rental",
+    "horizon_days": 21,
+    "start_weekday": "Mon",
+    "currency": "USD",
+    "notes": "Day 0 is today (a Monday). end_day is exclusive."
+  },
+  "resources": {
+    "excavator": 3,
+    "skid_steer": 4,
+    "boom_lift": 3,
+    "trencher": 2
+  },
+  "shared_costs": {
+    "delivery": {
+      "cost": 260,
+      "capacity": 3,
+      "key_fields": [
+        "zone",
+        "start_day"
+      ],
+      "load": "units",
+      "description": "flatbed trip delivering up to 3 machines to one zone on one day"
+    },
+    "pickup": {
+      "cost": 180,
+      "capacity": 3,
+      "key_fields": [
+        "zone",
+        "end_day"
+      ],
+      "load": "units",
+      "description": "flatbed trip collecting up to 3 machines from one zone on one day"
+    }
+  },
+  "requirements": {
+    "min_expected_value": 0,
+    "min_prob_profit": 0.65,
+    "min_p05": -2500,
+    "min_margin_pct": 0.05,
+    "risk_weight": 0.2
+  },
+  "forecast": {
+    "source": "synthetic statistical predictions (stand-in for E2)",
+    "weekday_order": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "level_uncertainty_cv": 0.2,
+    "walk_in": {
+      "excavator": {
+        "mean_units_per_day": [
+          0.77,
+          0.82,
+          0.86,
+          0.96,
+          1.3,
+          1.39,
+          0.48
+        ],
+        "margin_per_unit_day": 322,
+        "interval_80_units": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "skid_steer": {
+        "mean_units_per_day": [
+          0.96,
+          1.02,
+          1.08,
+          1.2,
+          1.62,
+          1.74,
+          0.6
+        ],
+        "margin_per_unit_day": 161,
+        "interval_80_units": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "boom_lift": {
+        "mean_units_per_day": [
+          0.72,
+          0.76,
+          0.81,
+          0.9,
+          1.22,
+          1.3,
+          0.45
+        ],
+        "margin_per_unit_day": 186,
+        "interval_80_units": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "trencher": {
+        "mean_units_per_day": [
+          0.45,
+          0.48,
+          0.5,
+          0.56,
+          0.76,
+          0.81,
+          0.28
+        ],
+        "margin_per_unit_day": 136,
+        "interval_80_units": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "existing_commitments": [
+    {
+      "id": "E1",
+      "customer": "Booked customer 1",
+      "items": {
+        "excavator": 1
+      },
+      "start_day": 2,
+      "end_day": 6,
+      "zone": "east",
+      "uses": [
+        "delivery",
+        "pickup"
+      ]
+    },
+    {
+      "id": "E2",
+      "customer": "Booked customer 2",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 10,
+      "end_day": 14,
+      "zone": "north",
+      "uses": [
+        "delivery",
+        "pickup"
+      ]
+    },
+    {
+      "id": "E3",
+      "customer": "Booked customer 3",
+      "items": {
+        "skid_steer": 1
+      },
+      "start_day": 2,
+      "end_day": 5,
+      "zone": "downtown",
+      "uses": [
+        "delivery",
+        "pickup"
+      ]
+    },
+    {
+      "id": "E4",
+      "customer": "Booked customer 4",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 1,
+      "end_day": 4,
+      "zone": "north",
+      "uses": [
+        "delivery",
+        "pickup"
+      ]
+    },
+    {
+      "id": "E5",
+      "customer": "Booked customer 5",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 16,
+      "end_day": 20,
+      "zone": "west",
+      "uses": [
+        "delivery",
+        "pickup"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "R01",
+      "customer": "Contractor A",
+      "items": {
+        "skid_steer": 1,
+        "excavator": 2
+      },
+      "start_day": 14,
+      "end_day": 17,
+      "zone": "downtown",
+      "price": 3581.0,
+      "cost": {
+        "mean": 749.58,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.05,
+      "deposit_fraction": 0.25,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.036,
+          "cost_mean": 2600,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.063
+      }
+    },
+    {
+      "id": "R02",
+      "customer": "Contractor B",
+      "items": {
+        "trencher": 1,
+        "boom_lift": 1
+      },
+      "start_day": 8,
+      "end_day": 13,
+      "zone": "east",
+      "price": 2217.78,
+      "cost": {
+        "mean": 469.2,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.05,
+      "deposit_fraction": 0.25,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.034,
+          "cost_mean": 1500,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2,
+          -1,
+          2
+        ],
+        "discount_per_day": 0.035
+      }
+    },
+    {
+      "id": "R03",
+      "customer": "Contractor C",
+      "items": {
+        "trencher": 2,
+        "excavator": 2
+      },
+      "start_day": 5,
+      "end_day": 9,
+      "zone": "south",
+      "price": 5333.95,
+      "cost": {
+        "mean": 1100.11,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.05,
+      "deposit_fraction": 0.25,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.047,
+          "cost_mean": 2600,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "R04",
+      "customer": "Contractor D",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 9,
+      "end_day": 12,
+      "zone": "north",
+      "price": 562.23,
+      "cost": {
+        "mean": 136.2,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.05,
+      "deposit_fraction": 0.25,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.03,
+          "cost_mean": 1100,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.058
+      }
+    },
+    {
+      "id": "R05",
+      "customer": "Small job 1",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 3,
+      "end_day": 5,
+      "zone": "north",
+      "price": 420.25,
+      "cost": {
+        "mean": 110.64,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.03,
+          "cost_mean": 1100,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2
+        ],
+        "discount_per_day": 0.042
+      }
+    },
+    {
+      "id": "R06",
+      "customer": "Small job 2",
+      "items": {
+        "skid_steer": 1
+      },
+      "start_day": 7,
+      "end_day": 8,
+      "zone": "north",
+      "price": 279.73,
+      "cost": {
+        "mean": 85.35,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.026,
+          "cost_mean": 1300,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.06
+      }
+    },
+    {
+      "id": "R07",
+      "customer": "Small job 3",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 14,
+      "end_day": 16,
+      "zone": "downtown",
+      "price": 419.78,
+      "cost": {
+        "mean": 110.56,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.042,
+          "cost_mean": 1100,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2,
+          -1,
+          1
+        ],
+        "discount_per_day": 0.042
+      }
+    },
+    {
+      "id": "R08",
+      "customer": "Small job 4",
+      "items": {
+        "skid_steer": 1
+      },
+      "start_day": 14,
+      "end_day": 16,
+      "zone": "downtown",
+      "price": 518.58,
+      "cost": {
+        "mean": 128.35,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.049,
+          "cost_mean": 1300,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "R09",
+      "customer": "Small job 5",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 9,
+      "end_day": 11,
+      "zone": "south",
+      "price": 598.29,
+      "cost": {
+        "mean": 142.69,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.027,
+          "cost_mean": 1500,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2,
+          1
+        ],
+        "discount_per_day": 0.046
+      }
+    },
+    {
+      "id": "R10",
+      "customer": "Small job 6",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 5,
+      "end_day": 6,
+      "zone": "north",
+      "price": 230.83,
+      "cost": {
+        "mean": 76.55,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.039,
+          "cost_mean": 1100,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          1,
+          2
+        ],
+        "discount_per_day": 0.036
+      }
+    },
+    {
+      "id": "R11",
+      "customer": "Small job 7",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 2,
+      "end_day": 3,
+      "zone": "north",
+      "price": 325.26,
+      "cost": {
+        "mean": 93.55,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.024,
+          "cost_mean": 1500,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2,
+          -1,
+          2
+        ],
+        "discount_per_day": 0.07
+      }
+    },
+    {
+      "id": "R12",
+      "customer": "Small job 8",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 16,
+      "end_day": 18,
+      "zone": "downtown",
+      "price": 648.33,
+      "cost": {
+        "mean": 151.7,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.022,
+          "cost_mean": 1500,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2
+        ],
+        "discount_per_day": 0.05
+      }
+    },
+    {
+      "id": "R13",
+      "customer": "Small job 9",
+      "items": {
+        "skid_steer": 1
+      },
+      "start_day": 15,
+      "end_day": 16,
+      "zone": "downtown",
+      "price": 251.49,
+      "cost": {
+        "mean": 80.27,
+        "cv": 0.25
+      },
+      "uses": [
+        "delivery",
+        "pickup"
+      ],
+      "cancel_prob": 0.1,
+      "deposit_fraction": 0.15,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.039,
+          "cost_mean": 1300,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.043
+      }
+    },
+    {
+      "id": "R14",
+      "customer": "Walk-up account 1",
+      "items": {
+        "boom_lift": 1
+      },
+      "start_day": 2,
+      "end_day": 4,
+      "zone": "north",
+      "price": 568.37,
+      "cost": {
+        "mean": 137.31,
+        "cv": 0.25
+      },
+      "uses": [],
+      "cancel_prob": 0.08,
+      "deposit_fraction": 0.2,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.023,
+          "cost_mean": 1500,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2
+        ],
+        "discount_per_day": 0.035
+      }
+    },
+    {
+      "id": "R15",
+      "customer": "Walk-up account 2",
+      "items": {
+        "trencher": 1
+      },
+      "start_day": 16,
+      "end_day": 18,
+      "zone": "west",
+      "price": 455.88,
+      "cost": {
+        "mean": 117.06,
+        "cv": 0.25
+      },
+      "uses": [],
+      "cancel_prob": 0.08,
+      "deposit_fraction": 0.2,
+      "risks": [
+        {
+          "name": "equipment damage",
+          "probability": 0.034,
+          "cost_mean": 1100,
+          "cost_cv": 0.6
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -2,
+          -1,
+          1
+        ],
+        "discount_per_day": 0.036
+      }
+    }
+  ]
+}

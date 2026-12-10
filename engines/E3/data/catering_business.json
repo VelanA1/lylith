@@ -1,0 +1,681 @@
+{
+  "business": {
+    "name": "Hearth & Table Catering (fictional)",
+    "industry": "catering",
+    "horizon_days": 14,
+    "start_weekday": "Mon",
+    "currency": "USD",
+    "notes": "Restaurant closed Mondays."
+  },
+  "resources": {
+    "chef": 5,
+    "server": 8,
+    "van": 2
+  },
+  "shared_costs": {
+    "kitchen_open": {
+      "cost": 650,
+      "capacity": 1000,
+      "key_fields": [
+        "start_day"
+      ],
+      "load": "count",
+      "description": "cost of opening/staffing the kitchen on a day (already paid on service days)"
+    },
+    "delivery_route": {
+      "cost": 110,
+      "capacity": 3,
+      "key_fields": [
+        "zone",
+        "start_day"
+      ],
+      "load": "count",
+      "description": "van route covering up to 3 drops in one zone"
+    }
+  },
+  "requirements": {
+    "min_expected_value": 0,
+    "min_prob_profit": 0.7,
+    "min_p05": -1500,
+    "min_margin_pct": 0.05,
+    "risk_weight": 0.2
+  },
+  "forecast": {
+    "source": "synthetic statistical predictions (stand-in for E2)",
+    "weekday_order": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "level_uncertainty_cv": 0.25,
+    "walk_in": {
+      "chef": {
+        "mean_units_per_day": [
+          0.0,
+          0.2,
+          0.2,
+          0.3,
+          0.6,
+          0.7,
+          0.4
+        ],
+        "margin_per_unit_day": 160,
+        "interval_80_units": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "server": {
+        "mean_units_per_day": [
+          0.0,
+          0.5,
+          0.5,
+          0.8,
+          1.5,
+          1.8,
+          1.0
+        ],
+        "margin_per_unit_day": 45,
+        "interval_80_units": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "existing_commitments": [
+    {
+      "id": "S1",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 1,
+      "end_day": 2,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S2",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 2,
+      "end_day": 3,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S3",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 3,
+      "end_day": 4,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S4",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 4,
+      "end_day": 5,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S5",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 5,
+      "end_day": 6,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S6",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 6,
+      "end_day": 7,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S8",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 8,
+      "end_day": 9,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S9",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 9,
+      "end_day": 10,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S10",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 10,
+      "end_day": 11,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S11",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 11,
+      "end_day": 12,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S12",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 12,
+      "end_day": 13,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    },
+    {
+      "id": "S13",
+      "customer": "Regular restaurant service",
+      "items": {
+        "chef": 3,
+        "server": 4
+      },
+      "start_day": 13,
+      "end_day": 14,
+      "zone": "restaurant",
+      "uses": [
+        "kitchen_open"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "id": "C01",
+      "customer": "Event client 1",
+      "items": {
+        "chef": 2,
+        "van": 1,
+        "server": 3
+      },
+      "start_day": 10,
+      "end_day": 11,
+      "zone": "campus",
+      "guests": 120,
+      "price": 4011.55,
+      "cost": {
+        "mean": 2194.16,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 1203,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.05
+      }
+    },
+    {
+      "id": "C02",
+      "customer": "Event client 2",
+      "items": {
+        "chef": 2,
+        "van": 1,
+        "server": 3
+      },
+      "start_day": 8,
+      "end_day": 9,
+      "zone": "campus",
+      "guests": 137,
+      "price": 4781.53,
+      "cost": {
+        "mean": 2471.35,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 1434,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "C03",
+      "customer": "Event client 3",
+      "items": {
+        "chef": 1,
+        "van": 1,
+        "server": 1
+      },
+      "start_day": 5,
+      "end_day": 6,
+      "zone": "campus",
+      "guests": 53,
+      "price": 2225.48,
+      "cost": {
+        "mean": 1121.17,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 668,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "C04",
+      "customer": "Event client 4",
+      "items": {
+        "chef": 1,
+        "van": 1,
+        "server": 1
+      },
+      "start_day": 1,
+      "end_day": 2,
+      "zone": "downtown",
+      "guests": 59,
+      "price": 2077.94,
+      "cost": {
+        "mean": 1068.06,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 623,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          -1
+        ],
+        "discount_per_day": 0.05
+      }
+    },
+    {
+      "id": "C05",
+      "customer": "Event client 5",
+      "items": {
+        "chef": 2,
+        "van": 1,
+        "server": 3
+      },
+      "start_day": 4,
+      "end_day": 5,
+      "zone": "campus",
+      "guests": 137,
+      "price": 4755.11,
+      "cost": {
+        "mean": 2461.84,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 1427,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          1
+        ],
+        "discount_per_day": 0.05
+      }
+    },
+    {
+      "id": "C06",
+      "customer": "Event client 6",
+      "items": {
+        "chef": 2,
+        "van": 1,
+        "server": 2
+      },
+      "start_day": 12,
+      "end_day": 13,
+      "zone": "downtown",
+      "guests": 102,
+      "price": 3134.42,
+      "cost": {
+        "mean": 1768.39,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 940,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [
+          1
+        ],
+        "discount_per_day": 0.05
+      }
+    },
+    {
+      "id": "C07",
+      "customer": "Office lunch 1",
+      "items": {
+        "chef": 1,
+        "van": 1,
+        "server": 1
+      },
+      "start_day": 7,
+      "end_day": 8,
+      "zone": "suburbs",
+      "guests": 38,
+      "price": 1541.12,
+      "cost": {
+        "mean": 874.8,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 462,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "C08",
+      "customer": "Office lunch 2",
+      "items": {
+        "chef": 1,
+        "van": 1
+      },
+      "start_day": 0,
+      "end_day": 1,
+      "zone": "campus",
+      "guests": 29,
+      "price": 1106.36,
+      "cost": {
+        "mean": 608.29,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 332,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "C09",
+      "customer": "Office lunch 3",
+      "items": {
+        "chef": 1,
+        "van": 1,
+        "server": 1
+      },
+      "start_day": 0,
+      "end_day": 1,
+      "zone": "downtown",
+      "guests": 46,
+      "price": 1874.29,
+      "cost": {
+        "mean": 994.74,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 562,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    },
+    {
+      "id": "C10",
+      "customer": "Office lunch 4",
+      "items": {
+        "chef": 1,
+        "van": 1,
+        "server": 1
+      },
+      "start_day": 0,
+      "end_day": 1,
+      "zone": "suburbs",
+      "guests": 47,
+      "price": 1420.44,
+      "cost": {
+        "mean": 831.36,
+        "cv": 0.15
+      },
+      "uses": [
+        "kitchen_open",
+        "delivery_route"
+      ],
+      "cancel_prob": 0.06,
+      "deposit_fraction": 0.3,
+      "risks": [
+        {
+          "name": "late delivery refund",
+          "probability": 0.05,
+          "cost_mean": 426,
+          "cost_cv": 0.4
+        }
+      ],
+      "flexibility": {
+        "shifts": [],
+        "discount_per_day": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local secrets: Streamlit secrets and environment files never leave the machine
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+# Collected user feedback is private to the team
+feedback/
+
+# Build output and share bundles
+*.zip
+*.zip.tmp
+screenshots/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

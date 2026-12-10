@@ -1,0 +1,14 @@
+{
+ "intercept": 4.980176086611547,
+ "estimate_elasticity": 1.02,
+ "distance_elasticity": 0.08,
+ "noise_sd": 0.18,
+ "pay_shape": 1.3,
+ "pay_scale": 14.0,
+ "accept_rate": {
+  "phone": 0.45,
+  "website": 0.3,
+  "contractor_account": 0.75,
+  "walk_in": 0.6
+ }
+}

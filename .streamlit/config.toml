@@ -1,0 +1,21 @@
+[browser]
+# privacy: no usage statistics leave the machine
+gatherUsageStats = false
+
+[server]
+headless = true
+runOnSave = false
+enableXsrfProtection = true
+enableCORS = true
+
+[theme]
+base = "light"
+primaryColor = "#0B5CAD"
+textColor = "#191919"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F5F9"
+
+[client]
+# public site: no developer menu, no stack traces (file paths, code) shown to visitors
+toolbarMode = "viewer"
+showErrorDetails = "none"

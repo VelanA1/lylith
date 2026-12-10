@@ -1,0 +1,10 @@
+variable,value,source
+annual_volume,209469.8936,Pull two years of order history for the region
+annual_volume,209900.4677,Pull two years of order history for the region
+saving_per_unit,2.7162,Run a carrier rate study
+saving_per_unit,2.0167,Run a carrier rate study
+saving_per_unit,2.1203,Run a carrier rate study
+extra_staff_cost,67847.7648,Get HR salary benchmarks
+extra_staff_cost,64432.7942,Get HR salary benchmarks
+construction_cost,1939671.7438,Commission fixed-price construction bids
+construction_cost,1885758.2756,Commission fixed-price construction bids

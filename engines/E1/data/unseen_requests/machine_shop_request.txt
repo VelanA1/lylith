@@ -1,0 +1,4 @@
+From: buyer@example-drones.com
+Subject: RFQ - motor mounts
+Can you quote 12 pcs of motor mount MM-40 in 6061-T6 aluminum? Need delivery by Feb 10, 2027.
+Target price $45/pc.

@@ -1,0 +1,416 @@
+{
+  "decision_id": "launch",
+  "initial": {
+    "decision_id": "launch",
+    "name": "Launch the Aurora smart-thermostat line",
+    "n_samples": 20000,
+    "seed": 7,
+    "recommendation": {
+      "action": "pursue",
+      "expected_profit": 8108.95,
+      "p_profitable": 0.5505,
+      "profit_p05": -75285.02,
+      "profit_p50": 6818.82,
+      "profit_p95": 95338.86
+    },
+    "validation": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": 0.5505,
+      "required_confidence": 0.8,
+      "evpi": 17255.13,
+      "materiality": 10000.0,
+      "reasons": [
+        "P(pursue is the right call) = 55% (below the 80% requirement)",
+        "expected regret of deciding now (EVPI) = $17,255 (above materiality $10,000)",
+        "worth obtaining first: conversion_rate"
+      ]
+    },
+    "information_gaps": [
+      "conversion_rate",
+      "unit_cost",
+      "fixed_cost",
+      "market_size",
+      "capacity_units"
+    ],
+    "decision_critical": [
+      "conversion_rate",
+      "unit_cost",
+      "fixed_cost",
+      "market_size",
+      "capacity_units"
+    ],
+    "information_requests": [
+      {
+        "variable": "conversion_rate",
+        "request": "Run a pilot offer to 400 target customers",
+        "cost": 5000,
+        "value_of_information": 13772.92,
+        "net_value": 8772.92,
+        "text": "Run a pilot offer to 400 target customers to pin down Customer purchase rate (now 0.060, 90% range 0.017 to 0.123). Expected value of knowing it: $13,773 against a cost of $5,000. The recommendation flips to decline if it is below 0.044.",
+        "rank": 1
+      },
+      {
+        "variable": "unit_cost",
+        "request": "Get firm quotes from two suppliers",
+        "cost": 1500,
+        "value_of_information": 5864.72,
+        "net_value": 4364.72,
+        "text": "Get firm quotes from two suppliers to pin down Landed unit cost (now 70.0 $/unit, 90% range 53.6 $/unit to 86.4 $/unit). Expected value of knowing it: $5,865 against a cost of $1,500. The recommendation flips to decline if it is above 73.5 $/unit.",
+        "rank": 2
+      },
+      {
+        "variable": "capacity_units",
+        "request": "Confirm line capacity with the contract manufacturer",
+        "cost": 1000,
+        "value_of_information": 1302.34,
+        "net_value": 302.34,
+        "text": "Confirm line capacity with the contract manufacturer to pin down Manufacturer capacity (now 3,200 units, 90% range 2,378 units to 4,022 units). Expected value of knowing it: $1,302 against a cost of $1,000. The recommendation flips to decline if it is below 2,752 units.",
+        "rank": 3
+      }
+    ],
+    "variables": [
+      {
+        "variable": "conversion_rate",
+        "label": "Customer purchase rate",
+        "unit": "",
+        "status": "assumption",
+        "mean": 0.06,
+        "p05": 0.0169,
+        "p95": 0.123,
+        "evppi": 13772.92,
+        "swing_low": -53305.32,
+        "swing_high": 49627.12,
+        "breakeven": 0.0443,
+        "flip_probability": 0.3667,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 5000,
+        "net_value": 8772.92,
+        "request_rank": 1
+      },
+      {
+        "variable": "unit_cost",
+        "label": "Landed unit cost",
+        "unit": "$/unit",
+        "status": "estimate",
+        "mean": 70.0,
+        "p05": 53.5515,
+        "p95": 86.4485,
+        "evppi": 5864.72,
+        "swing_low": 38500.56,
+        "swing_high": -22140.29,
+        "breakeven": 73.4575,
+        "flip_probability": 0.3667,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 1500,
+        "net_value": 4364.72,
+        "request_rank": 2
+      },
+      {
+        "variable": "fixed_cost",
+        "label": "Tooling and launch marketing",
+        "unit": "$",
+        "status": "estimate",
+        "mean": 110000.0,
+        "p05": 90261.7565,
+        "p95": 129738.2435,
+        "evppi": 1735.76,
+        "swing_low": 23603.2,
+        "swing_high": -7154.03,
+        "breakeven": 118224.584,
+        "flip_probability": 0.25,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 2000,
+        "net_value": -264.24,
+        "request_rank": null
+      },
+      {
+        "variable": "market_size",
+        "label": "Reachable customers",
+        "unit": "customers",
+        "status": "estimate",
+        "mean": 50000.0,
+        "p05": 36841.171,
+        "p95": 63158.829,
+        "evppi": 1446.59,
+        "swing_low": -5351.2,
+        "swing_high": 19757.22,
+        "breakeven": 43061.8597,
+        "flip_probability": 0.2,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 6000,
+        "net_value": -4553.41,
+        "request_rank": null
+      },
+      {
+        "variable": "capacity_units",
+        "label": "Manufacturer capacity",
+        "unit": "units",
+        "status": "estimate",
+        "mean": 3200.0,
+        "p05": 2377.5732,
+        "p95": 4022.4268,
+        "evppi": 1302.34,
+        "swing_low": -4745.77,
+        "swing_high": 19441.97,
+        "breakeven": 2751.7153,
+        "flip_probability": 0.1833,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 1000,
+        "net_value": 302.34,
+        "request_rank": 3
+      },
+      {
+        "variable": "price",
+        "label": "Selling price",
+        "unit": "$/unit",
+        "status": "known",
+        "mean": 120.0,
+        "p05": 120.0,
+        "p95": 120.0,
+        "evppi": 0.0,
+        "swing_low": null,
+        "swing_high": null,
+        "breakeven": null,
+        "flip_probability": 0.0,
+        "decision_critical": false,
+        "information_gap": false,
+        "info_cost": null,
+        "net_value": null,
+        "request_rank": null
+      }
+    ],
+    "scenarios": {
+      "pessimistic": -91824.81,
+      "base": 25497.39,
+      "optimistic": 146638.93
+    }
+  },
+  "observations_applied": [
+    {
+      "variable": "unit_cost",
+      "source": "Get firm quotes from two suppliers",
+      "rule": "normal-normal: 2 measurement(s), mean 72.89, noise sd 4",
+      "before": {
+        "mean": 70.0,
+        "p05": 53.5515,
+        "p95": 86.4485
+      },
+      "after": {
+        "mean": 72.6805,
+        "p05": 68.2037,
+        "p95": 77.1572
+      }
+    },
+    {
+      "variable": "conversion_rate",
+      "source": "Run a pilot offer to 400 target customers",
+      "rule": "beta-binomial: 14 of 400 successes",
+      "before": {
+        "mean": 0.06,
+        "p05": 0.0169,
+        "p95": 0.123
+      },
+      "after": {
+        "mean": 0.0378,
+        "p05": 0.0243,
+        "p95": 0.0536
+      }
+    }
+  ],
+  "updated": {
+    "decision_id": "launch",
+    "name": "Launch the Aurora smart-thermostat line",
+    "n_samples": 20000,
+    "seed": 7,
+    "recommendation": {
+      "action": "decline",
+      "expected_profit": -21779.38,
+      "p_profitable": 0.2091,
+      "profit_p05": -64062.19,
+      "profit_p50": -23502.87,
+      "profit_p95": 26159.38
+    },
+    "validation": {
+      "status": "BEST_AVAILABLE",
+      "confidence": 0.791,
+      "required_confidence": 0.8,
+      "evpi": 3639.15,
+      "materiality": 10000.0,
+      "reasons": [
+        "P(decline is the right call) = 79% (below the 80% requirement)",
+        "expected regret of deciding now (EVPI) = $3,639 (within materiality $10,000)",
+        "no available information is worth its cost; act on expected profit"
+      ]
+    },
+    "information_gaps": [
+      "conversion_rate",
+      "market_size"
+    ],
+    "decision_critical": [
+      "conversion_rate",
+      "market_size"
+    ],
+    "information_requests": [],
+    "variables": [
+      {
+        "variable": "conversion_rate",
+        "label": "Customer purchase rate",
+        "unit": "",
+        "status": "observed",
+        "mean": 0.0378,
+        "p05": 0.0243,
+        "p95": 0.0536,
+        "evppi": 1566.16,
+        "swing_low": -46673.52,
+        "swing_high": 5394.91,
+        "breakeven": 0.047,
+        "flip_probability": 0.15,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 5000,
+        "net_value": -3433.84,
+        "request_rank": null
+      },
+      {
+        "variable": "market_size",
+        "label": "Reachable customers",
+        "unit": "customers",
+        "status": "estimate",
+        "mean": 50000.0,
+        "p05": 36841.171,
+        "p95": 63158.829,
+        "evppi": 195.15,
+        "swing_low": -39323.49,
+        "swing_high": -4691.56,
+        "breakeven": 63409.2193,
+        "flip_probability": 0.05,
+        "decision_critical": true,
+        "information_gap": true,
+        "info_cost": 6000,
+        "net_value": -5804.85,
+        "request_rank": null
+      },
+      {
+        "variable": "fixed_cost",
+        "label": "Tooling and launch marketing",
+        "unit": "$",
+        "status": "estimate",
+        "mean": 110000.0,
+        "p05": 90261.7565,
+        "p95": 129738.2435,
+        "evppi": 148.66,
+        "swing_low": -6285.13,
+        "swing_high": -37042.37,
+        "breakeven": 88336.2473,
+        "flip_probability": 0.0333,
+        "decision_critical": false,
+        "information_gap": false,
+        "info_cost": 2000,
+        "net_value": -1851.34,
+        "request_rank": null
+      },
+      {
+        "variable": "price",
+        "label": "Selling price",
+        "unit": "$/unit",
+        "status": "known",
+        "mean": 120.0,
+        "p05": 120.0,
+        "p95": 120.0,
+        "evppi": 0.0,
+        "swing_low": null,
+        "swing_high": null,
+        "breakeven": null,
+        "flip_probability": 0.0,
+        "decision_critical": false,
+        "information_gap": false,
+        "info_cost": null,
+        "net_value": null,
+        "request_rank": null
+      },
+      {
+        "variable": "unit_cost",
+        "label": "Landed unit cost",
+        "unit": "$/unit",
+        "status": "observed",
+        "mean": 72.6805,
+        "p05": 68.2037,
+        "p95": 77.1572,
+        "evppi": 0.0,
+        "swing_low": -15264.4,
+        "swing_high": -28287.5,
+        "breakeven": null,
+        "flip_probability": 0.0,
+        "decision_critical": false,
+        "information_gap": false,
+        "info_cost": 1500,
+        "net_value": -1500.0,
+        "request_rank": null
+      },
+      {
+        "variable": "capacity_units",
+        "label": "Manufacturer capacity",
+        "unit": "units",
+        "status": "estimate",
+        "mean": 3200.0,
+        "p05": 2377.5732,
+        "p95": 4022.4268,
+        "evppi": 0.0,
+        "swing_low": -22831.29,
+        "swing_high": -21015.27,
+        "breakeven": null,
+        "flip_probability": 0.0,
+        "decision_critical": false,
+        "information_gap": false,
+        "info_cost": 1000,
+        "net_value": -1000.0,
+        "request_rank": null
+      }
+    ],
+    "scenarios": {
+      "pessimistic": -78698.04,
+      "base": -22235.1,
+      "optimistic": 57349.68
+    }
+  },
+  "changes": {
+    "recommendation_changed": true,
+    "validation_changed": true,
+    "action": [
+      "pursue",
+      "decline"
+    ],
+    "status": [
+      "INSUFFICIENT_EVIDENCE",
+      "BEST_AVAILABLE"
+    ],
+    "expected_profit": [
+      8108.95,
+      -21779.38
+    ],
+    "confidence": [
+      0.5505,
+      0.791
+    ],
+    "evpi": [
+      17255.13,
+      3639.15
+    ],
+    "gaps_resolved": [
+      "unit_cost",
+      "fixed_cost",
+      "capacity_units"
+    ],
+    "gaps_remaining": [
+      "conversion_rate",
+      "market_size"
+    ],
+    "next_request": null,
+    "headline": "Recommendation changed from PURSUE to DECLINE; validation INSUFFICIENT_EVIDENCE -> BEST_AVAILABLE."
+  }
+}
