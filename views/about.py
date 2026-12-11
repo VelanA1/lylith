@@ -1,8 +1,7 @@
-"""About, impact & roadmap: rubric map, feature coverage, architecture, ethics plan, limitations, feedback."""
+"""About: why it matters, what the prototype shows, how it works, feedback."""
 import pandas as pd
 import streamlit as st
 
-import pipeline as pl
 from components import state, ui
 
 state.require_consent()
@@ -38,7 +37,7 @@ lines = [f"Recommended plan: **{ui.money(rec['expected_value'])}** expected prof
 for l in lines:
     st.markdown(f"- {l}")
 st.caption("All business data are fictional and generated with known ground truth so accuracy can be measured. "
-           "Real-world impact must be confirmed in pilots (see roadmap).")
+           "Real-world impact must be confirmed in pilots.")
 
 st.subheader("How it works")
 _box, _edge, _ink, _plain = (("#1d2a3a", "#338ced", "#efefef", "#191919") if st.session_state.get("dark_mode")
@@ -57,88 +56,6 @@ digraph G {{ rankdir=LR; bgcolor="transparent";
 }}""")
 st.caption("Diagram description: documents flow into E1, which feeds E2 predictions into E3's optimizer; E4 checks "
            "whether the evidence supports each recommendation; user evidence and outcomes flow back into E1 and E3.")
-
-st.subheader("All 16 product features, where to see them")
-where = {"F1": "Overview → Rights & agreements", "F2": "Overview → Missed opportunity recovered",
-         "F3": "Overview → Counter-offers; Investigate → Should we accept?", "F4": "Investigate → Re-plan",
-         "F5": "Overview → Capacity calendar", "F6": "Investigate → Build my own plan → Find the best plan",
-         "F7": "Overview table; Investigate → Should we accept?", "F8": "Overview → Risk monitor (expired agreement)",
-         "F9": "Investigate → Would more capacity pay off?", "F10": "Investigate → What if conditions change?",
-         "F11": "Overview → Risk monitor", "F12": "Evidence → Validate a decision; Investigate → conditions",
-         "F13": "Overview → Missing evidence & actions", "F14": "Evidence → Information worth getting",
-         "F15": "Evidence → Plan a quote test", "F16": "Evidence → Learn from outcomes; model benchmark"}
-st.dataframe(pd.DataFrame([{"Feature": f"{k} {v}", "Where": where[k]} for k, v in pl.FEATURES.items()]),
-             hide_index=True, width="stretch")
-
-st.subheader("How we address the judging criteria")
-st.table(pd.DataFrame([  # st.table wraps long text; st.dataframe truncates it
-    {"Criterion": "Innovation & technical merit",
-     "In the prototype": "Small-data Bayesian inference (beats standard regression in 95% of tests at 5 records), "
-                         "censoring-aware payment model, partial pooling, exact CP-SAT optimisation with Monte Carlo "
-                         "risk checks, combinatorial bundle discovery, value-of-information evidence acquisition. All "
-                         "four engines are connected: E2 replaces E3's guessed costs; E4 posteriors re-price E3's offers."},
-    {"Criterion": "Impact & relevance",
-     "In the prototype": "36.2M U.S. small businesses employ 45.9% of workers. Same engine, two industries, no "
-                         "industry-specific code. Gains are measured against the owner's own rules of thumb."},
-    {"Criterion": "User experience & accessibility",
-     "In the prototype": "Plain-language mode, dark mode, larger text, high contrast, keyboard focus outlines, text descriptions "
-                         "and tables for every chart, icon+word statuses, English/Spanish policy, feedback on every page."},
-    {"Criterion": "Ethics",
-     "In the prototype": "Consent before any data; data trains models only for the purchased product and is never sold "
-                         "or shared; provenance for every fact; one-click deletion that also unlearns history; human "
-                         "approval for every action; no personal attributes in pricing; telemetry off."},
-    {"Criterion": "Feasibility",
-     "In the prototype": "Runs on a laptop in seconds with open-source tools (Python, OR-Tools, Streamlit). Roadmap below."},
-]).set_index("Criterion"))
-
-st.subheader("Responsible AI plan")
-st.markdown("""
-- **Unintended consequences.** Optimising profit could push out small or low-margin customers. The owner sees every
-  declined request with its reason, can override any recommendation, and can set minimum-service rules as requirements.
-- **Misuse.** Lylith cannot send messages, sign agreements or change prices by itself. Pricing never uses personal
-  attributes of customers, only job size, distance, dates and channel.
-- **Fairness monitoring (planned).** Before launch: audit counter-offer rates across customer groups and zones and
-  publish the results.
-- **Transparency.** Every number is labeled known, estimated, assumed or missing, with its source.
-- **Ongoing evaluation.** Each recorded outcome checks whether 90% ranges contain the truth ~90% of the time; if not,
-  models are recalibrated, and the calibration record is visible to the user.
-""")
-
-st.subheader("Roadmap: prototype to deployment")
-st.table(pd.DataFrame([
-    {"Phase": "1. Pilot (0–6 months)", "What": "5–10 State College businesses (catering, rental, trades); weekly feedback "
-                                               "sessions; measure profit vs owner decisions on the same requests."},
-    {"Phase": "2. Integrations (6–12)", "What": "Read-only connectors for accounting (QuickBooks/Xero), email and calendar; "
-                                                "AI extraction with human review; encrypted per-tenant storage."},
-    {"Phase": "3. Launch (12–18)", "What": "Subscription priced for small firms; security review (SOC 2 path); privacy "
-                                           "compliance (e.g. CCPA); accessibility audit (WCAG 2.2 AA); Spanish UI."},
-    {"Phase": "4. Scale (18+)", "What": "More industries via templates (no new code), partnerships with Small Business "
-                                        "Development Centers and university extension programmes."},
-]).set_index("Phase"))
-
-st.subheader("Deployment challenges and how we meet them")
-st.table(pd.DataFrame([
-    {"Challenge": "Economic", "Risk": "Small firms are price-sensitive and churn if value is not visible quickly.",
-     "Response": "Every page shows profit vs the owner's own rule of thumb, so value is measured, not claimed; "
-                 "low compute cost (a laptop runs the full engine in seconds) keeps the price low."},
-    {"Challenge": "Infrastructure", "Risk": "Business data is scattered across email, spreadsheets and paper.",
-     "Response": "Works from a handful of documents and past jobs; read-only connectors come before any write access; "
-                 "the core runs offline, and AI reading is optional."},
-    {"Challenge": "Regulatory", "Risk": "Customer data is personal data; pricing advice must not discriminate.",
-     "Response": "Consent and purpose limitation (models serve only the purchased product), deletion on request, no "
-                 "personal attributes in pricing, audit trail of every source; privacy and fairness review before launch."},
-    {"Challenge": "Trust & adoption", "Risk": "Owners will not follow advice they cannot check.",
-     "Response": "Ranges instead of single numbers, 'needs evidence' when data are thin, and the owner approves every action."},
-]).set_index("Challenge"))
-
-st.subheader("Known limitations (honest)")
-st.markdown("""
-- All demo data are fictional; past jobs are simulated from a known ground truth.
-- Counter-offer acceptance uses each channel's base win rate; price-specific customer response is not yet modelled.
-- Shared costs are step costs per zone/day; no routing distances.
-- Rule-based document reading handles simple customer emails; agreements need the optional AI reader.
-- Causal questions ("did my price increase work?") are on the roadmap, not in this prototype.
-""")
 
 st.subheader("What users told us")
 fb = ui.load_feedback()

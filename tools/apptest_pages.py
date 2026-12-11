@@ -5,6 +5,7 @@
     python tools/apptest_pages.py dark      dark toggle switches theme + charts, all pages dark    -> DARK_MODE_OK
     python tools/apptest_pages.py brand     every rendered element says Lylith, never the old name  -> BRAND_RENDER_OK
     python tools/apptest_pages.py public    safe for a shared public server                         -> PUBLIC_SAFE_OK
+    python tools/apptest_pages.py content   About trimmed, evidence page renamed                    -> CONTENT_OK
 """
 import re
 import sys
@@ -219,5 +220,32 @@ def public():
     print("PUBLIC_SAFE_OK")
 
 
+def content():
+    """About keeps only why/what/how/feedback; the evidence page carries its new title and description."""
+    removed = ["All 16 product features", "judging criteria", "Responsible AI plan", "Roadmap: prototype",
+               "Deployment challenges", "Known limitations"]
+    at = AppTest.from_file(APP, default_timeout=T).run()
+    accept(at)
+    at.switch_page("views/about.py").run(timeout=T)
+    ok(at, "about")
+    t = text_of(at)
+    assert all(s in t for s in ("About Lylith", "Why it matters", "How it works", "What users told us")), "About lost a kept section"
+    left = [s for s in removed if s in t]
+    assert not left, f"About still shows: {left}"
+    assert not at.table, "About still renders a table"
+    at.switch_page("views/evidence.py").run(timeout=T)
+    ok(at, "evidence")
+    t = " ".join(text_of(at).split())
+    assert "Decision Validation & Reliability" in t and "Evidence & learning" not in t, "evidence page title"
+    assert ("Evaluate whether a business decision is supported by sufficient evidence, identify missing information "
+            "that could improve profitability or reduce risk, and update recommendations as new information becomes "
+            "available.") in t, "evidence page description"
+    nav = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert 'title="About",' in nav and 'title="Decision Validation & Reliability"' in nav, "navigation titles"
+    assert [s for s in removed if s in "old page: Responsible AI plan"], "negative control: detector misses a section"
+    print(f"About: {len(removed)} sections gone, 4 kept; evidence page renamed with the new description")
+    print("CONTENT_OK")
+
+
 if __name__ == "__main__":
-    {"consent": consent, "dark": dark, "brand": brand, "public": public}.get((sys.argv[1:] or [""])[0], pages)()
+    {"consent": consent, "dark": dark, "brand": brand, "public": public, "content": content}.get((sys.argv[1:] or [""])[0], pages)()

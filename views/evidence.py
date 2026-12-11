@@ -1,4 +1,4 @@
-"""Evidence & learning: validate decisions, acquire evidence, update recommendations, learn from outcomes."""
+"""Decision Validation & Reliability: validate decisions, acquire evidence, update recommendations, learn from outcomes."""
 import re
 from pathlib import Path
 
@@ -17,9 +17,9 @@ def _usd(text: str) -> str:
     return re.sub(r"(-?[0-9,]+(?:\.[0-9]+)?) \$", r"$\1", text)
 
 model = state.model()
-ui.header("🔎 Evidence & learning",
-          "Lylith separates what it knows from what it is guessing. When evidence is thin it tells you exactly what to "
-          "find out, what that is worth, and then updates the recommendation.",
+ui.header("🔎 Decision Validation & Reliability",
+          "Evaluate whether a business decision is supported by sufficient evidence, identify missing information that "
+          "could improve profitability or reduce risk, and update recommendations as new information becomes available.",
           "F12 Decision Validation · F13 Evidence Construction · F14 Information Acquisition · F15 Experimentation · "
           "F16 Performance & Learning")
 res = state.results()

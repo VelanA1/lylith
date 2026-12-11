@@ -14,6 +14,6 @@ Verification and packaging scripts. Each prints a success token only after every
 | `check_launchers.py windows\|mac\|mac-wheels` | One-file launchers from a clean environment | `WIN_LAUNCHER_OK` ... |
 | `check_repository.py` | Tracked content: no secrets or private data, launcher endings and modes, required files | `REPOSITORY_OK` |
 | `check_deploy.py` | Linux wheels, hardened config, CI pins | `DEPLOY_READY_OK` |
-| `check_remote.py` | GitHub repository public, in sync, CI green | `REMOTE_OK` |
+| `check_remote.py` | GitHub repository public, in sync, CI green, every commit by VelanA1 alone | `REMOTE_OK`, `SOLE_AUTHOR_OK` |
 | `check_live.py` | Live site over HTTPS lands on the consent gate | `LIVE_OK` |
 | `make_share_zip.py [--check]` | Builds the teammate share bundle | `SHARE_ZIP_OK` |

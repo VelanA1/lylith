@@ -18,8 +18,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = re.compile(r"\bCCI\b|Computational Commercial Intelligence|cyric", re.I)  # brand-check: ok
-PAGES = ["Proactive intelligence", "Investigate a decision", "Evidence & learning", "Your data & privacy",
-         "About, impact & roadmap"]
+PAGES = ["Proactive intelligence", "Investigate a decision", "Decision Validation & Reliability", "Your data & privacy",
+         "About"]
 WAIT = 180_000
 SHOTS = Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv else None
 
@@ -71,7 +71,10 @@ def run(url: str) -> None:
                 page.wait_for_function("() => getComputedStyle(document.querySelector('.stApp')).backgroundColor"
                                        " === 'rgb(25, 25, 25)'", timeout=WAIT)
                 settle(page)
-            table = page.locator("[data-testid='stDataFrame']").first
+                # measure the table on the overview page (the light loop ended on About, which has none)
+                page.locator("[data-testid='stSidebarNav']").get_by_text(PAGES[0], exact=True).click()
+                settle(page)
+            table =page.locator("[data-testid='stDataFrame']").first
             table.wait_for(timeout=WAIT)
             lum = luminance(table.screenshot())
             assert (lum < 0.35) if mode == "dark" else (lum > 0.65), f"{mode}: table brightness {lum:.2f}"

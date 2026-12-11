@@ -72,8 +72,8 @@ with st.sidebar:
 pages = [
     st.Page("views/overview.py", title="Proactive intelligence", icon="🔭", default=True),
     st.Page("views/research.py", title="Investigate a decision", icon="🧪"),
-    st.Page("views/evidence.py", title="Evidence & learning", icon="🔎"),
+    st.Page("views/evidence.py", title="Decision Validation & Reliability", icon="🔎"),
     st.Page("views/data_privacy.py", title="Your data & privacy", icon="🔒"),
-    st.Page("views/about.py", title="About, impact & roadmap", icon="🧭"),
+    st.Page("views/about.py", title="About", icon="🧭"),
 ]
 st.navigation(pages).run()

@@ -142,11 +142,11 @@ pass (`tools/verify_engines.py`). No other engine code was changed. E5 adds adap
 | F9 Expansion Evaluator | Investigate → Would more capacity pay off? |
 | F10 Scenario Simulator | Investigate → What if conditions change? |
 | F11 Risk Monitor | Overview → Risk monitor |
-| F12 Decision Validation | Evidence → Validate a decision |
+| F12 Decision Validation | Decision Validation → Validate a decision |
 | F13 Evidence Construction | Overview → Missing evidence & recommended next actions |
-| F14 Information Acquisition | Evidence → Information worth getting |
-| F15 Experimentation | Evidence → How reliable are the models? → Plan a quote test |
-| F16 Performance & Learning | Evidence → Learn from outcomes; model benchmark |
+| F14 Information Acquisition | Decision Validation → Information worth getting |
+| F15 Experimentation | Decision Validation → How reliable are the models? → Plan a quote test |
+| F16 Performance & Learning | Decision Validation → Learn from outcomes; model benchmark |
 
 ## Rubric mapping
 
@@ -154,9 +154,9 @@ pass (`tools/verify_engines.py`). No other engine code was changed. E5 adds adap
 |---|---|
 | **Innovation & technical merit** | Small-data Bayesian inference (E2 beats standard regression in 95% of benchmark tests at 5 records), censoring-aware payment model, partial pooling, exact CP-SAT optimisation with Monte Carlo risk, combinatorial bundle discovery, value-of-information evidence acquisition. All four engines feed each other (see Architecture). |
 | **Impact & relevance** | 36.2 million U.S. small businesses employ 45.9% of private-sector workers (SBA Office of Advocacy, 2026). Same engine, two industries, no industry-specific code. Gains are shown against the owner's own rules of thumb (first come first served, only jobs profitable alone). |
-| **User experience & accessibility** | Plain-language explanations on by default; dark mode, larger-text and high-contrast modes (charts re-coloured for dark mode, not just inverted); visible keyboard focus; every chart has a text description and data; statuses use icon + word, never colour alone; colour-vision-safe palette; policy in English and Spanish; "Was this helpful?" feedback on every page, summarised and exportable on the About page. |
+| **User experience & accessibility** | Plain-language explanations on by default; dark mode, larger-text and high-contrast modes (charts re-coloured for dark mode, not just inverted); visible keyboard focus; every chart has a text description and data; statuses use icon + word, never colour alone; colour-vision-safe palette; policy in English and Spanish; "Was this helpful?" feedback on every page, summarised on the About page (comments and export in the team's own copy). |
 | **Ethical considerations** | Consent before any data is shown; the policy says data trains models **only for the product the user purchased** and is **never sold or given away to any other party or organization**; every fact shows its source and status; deletion removes learned history; human approval for every action; no personal attributes in pricing; usage telemetry off; AI reading opt-in. See *Responsible AI* below. |
-| **Feasibility & implementation** | Runs on a laptop in seconds with open-source tools. Roadmap and economic, infrastructural and regulatory challenges are below and in the app's About page. |
+| **Feasibility & implementation** | Runs on a laptop in seconds with open-source tools. Roadmap and economic, infrastructural and regulatory challenges are below. |
 
 ## Responsible AI
 
@@ -207,10 +207,10 @@ Before recording: start the app and accept the policy once to warm the cache, th
 | 0:30–1:30 | Proactive intelligence | Proactive workflow. Expected profit about $8.5k, ahead of first come first served. *Missed opportunity recovered:* two Monday lunches the owner had declined add about $1,071, and the shared kitchen opening makes a bundle work. *Risk monitor:* the Keystone produce agreement expired, so a 7% discount is lost. Point at the requests table: every price has a predicted cost **range**. |
 | 1:30–2:05 | Proactive → import | Open *New information*, click `01_retirement_party.txt`. Lylith reads it and marks what it assumed. Result: **No room**, short one cook on Saturday. Click `02_chamber_mixer.txt`: accepted, about +$589. |
 | 2:05–3:05 | Investigate a decision | Reactive workflow. *Would more capacity pay off?* Resource *chef*, 1 extra unit, $300: the retirement party now fits, adding about $736 of expected profit (about +$436 after the cost). *What if conditions change?* Raise costs 15% and capacity down, then recalculate: the plan and its uncertainty update. *Should we accept?* Drag the price slider and watch value added and the chance of profit move. |
-| 3:05–4:00 | Evidence & learning | The Boalsburg counter-offer at $1,800 is **Needs evidence**: a firm quote is worth more than it costs. Enter a high quote and submit. The recommendation updates and shows a before/after. Open *How reliable are the models?*: E2 beats standard regression on small data. |
+| 3:05–4:00 | Decision Validation & Reliability | The Boalsburg counter-offer at $1,800 is **Needs evidence**: a firm quote is worth more than it costs. Enter a high quote and submit. The recommendation updates and shows a before/after. Open *How reliable are the models?*: E2 beats standard regression on small data. |
 | 4:00–4:30 | Your data & privacy | Every fact with its source. Delete the past-invoices record: predictions become "insufficient". The models forget what they learned. Export all data as JSON. |
 | 4:30–4:50 | Sidebar → Ridgeline Equipment Rental | Same engine, different industry, no new code: the plan earns about $5.5k vs $1.7k for first come first served. |
-| 4:50–5:00 | About | Flip *Dark mode* in the sidebar: the whole app, tables and charts follow. Rubric, roadmap, feedback on every page. "You don't need corporate-grade data for corporate-grade intelligence." |
+| 4:50–5:00 | About | Flip *Dark mode* in the sidebar: the whole app, tables and charts follow. Feedback on every page. "You don't need corporate-grade data for corporate-grade intelligence." |
 
 ## Sources
 

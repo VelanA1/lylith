@@ -2,6 +2,12 @@
 
 All notable changes to Lylith. Dates are in the format YYYY-MM-DD.
 
+## [0.4.1] - 2026-12-11
+
+### Changed
+- About page shortened to why it matters, what the prototype shows, how it works and feedback.
+- "Evidence & learning" page renamed to "Decision Validation & Reliability" with a new description.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
