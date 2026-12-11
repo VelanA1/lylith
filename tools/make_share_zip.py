@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / "Lylith_prototype.zip"
 TOP = "Lylith"
-SKIP_PARTS = {"__pycache__", ".pytest_cache", "feedback", ".venv", "venv", ".git", ".github", ".ruff_cache"}
+SKIP_PARTS = {"__pycache__", ".pytest_cache", "feedback", ".venv", "venv", ".git", ".ruff_cache"}
 MAC, WIN = "Run Lylith (Mac).command", "Run Lylith (Windows).bat"
 
 
